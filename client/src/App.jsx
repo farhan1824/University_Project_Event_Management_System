@@ -7,6 +7,7 @@ import CollectPhoneModal from './components/CollectPhoneModal';
 import CollaborationRequestModal from './components/CollaborationRequestModal';
 import MobileBottomNav from './components/MobileBottomNav';
 import LoginView from './views/Auth/LoginView';
+import AdminDashboard from './views/Admin/AdminDashboard';
 import EventCreatorDashboard from './views/EventCreator/EventCreatorDashboard';
 import TeamLeaderDashboard from './views/TeamLeader/TeamLeaderDashboard';
 import WorkerDashboard from './views/Worker/WorkerDashboard';
@@ -45,6 +46,7 @@ export function App() {
 
       {/* Main Operational Stage */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-3.5 sm:p-6 md:p-8">
+        {user?.role === 'MASTER_ADMIN' && <AdminDashboard />}
         {user?.role === 'EVENT_CREATOR' && <EventCreatorDashboard />}
         {user?.role === 'TEAM_LEADER' && <TeamLeaderDashboard />}
         {user?.role === 'WORKER' && <WorkerDashboard />}

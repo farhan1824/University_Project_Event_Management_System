@@ -33,8 +33,7 @@ export const EscalationChat = () => {
   const [escalating, setEscalating] = useState(false);
   const [typingUser, setTypingUser] = useState(null);
 
-  // @ Mention State
-  const [allUsers, setAllUsers] = useState([]);
+  // @ Mention State - Strictly scoped to members in this particular chat room
   const [mentionQuery, setMentionQuery] = useState(null);
   const [mentionIndex, setMentionIndex] = useState(0);
   const [mentionedUserIds, setMentionedUserIds] = useState([]);
@@ -62,21 +61,6 @@ export const EscalationChat = () => {
       setLoading(false);
     }
   };
-
-  // Load all registered users for @mention autocomplete
-  useEffect(() => {
-    const loadUsers = async () => {
-      try {
-        const res = await authAPI.getUsers();
-        if (res.data.success) {
-          setAllUsers(res.data.data || []);
-        }
-      } catch (e) {
-        console.error('Failed to load users for mentions', e);
-      }
-    };
-    loadUsers();
-  }, []);
 
   useEffect(() => {
     if (activeIssueChat) {
@@ -186,12 +170,18 @@ export const EscalationChat = () => {
     }
   };
 
-  // Filter mention suggestions
+  // Only participants available in this specific chat room (excluding oneself)
+  const roomParticipants = (issueData?.participants || []).filter(
+    (p) => p && (p.id || p._id) && String(p.id || p._id) !== String(user?.id)
+  );
+
+  // Filter mention suggestions strictly from participants in this particular chat room
   const mentionSuggestions = mentionQuery !== null
-    ? allUsers.filter(u => 
-        u.name.toLowerCase().includes(mentionQuery) || 
-        (u.email && u.email.toLowerCase().includes(mentionQuery))
-      ).slice(0, 5)
+    ? roomParticipants.filter(u => {
+        const name = (u.name || '').toLowerCase();
+        const email = (u.email || '').toLowerCase();
+        return name.includes(mentionQuery) || email.includes(mentionQuery);
+      }).slice(0, 5)
     : [];
 
   // Handle selecting a user from @ autocomplete
@@ -526,11 +516,16 @@ export const EscalationChat = () => {
           </div>
         )}
 
-        {/* @ Mention Autocomplete Popup */}
+        {/* @ Mention Autocomplete Popup - Strictly shows members in this particular chat */}
         {mentionQuery !== null && mentionSuggestions.length > 0 && (
           <div className="mx-3 mb-1 bg-white border border-slate-200 rounded-2xl shadow-modal p-2 z-20 animate-in slide-in-from-bottom-2">
-            <div className="text-[10px] font-bold uppercase text-slate-400 px-2.5 py-1 flex items-center gap-1">
-              <AtSign size={12} className="text-primary" /> Mention Team Member:
+            <div className="text-[10px] font-bold uppercase text-slate-400 px-2.5 py-1 flex items-center justify-between">
+              <span className="flex items-center gap-1">
+                <AtSign size={12} className="text-primary" /> Mention in this Chat:
+              </span>
+              <span className="badge badge-xs bg-slate-100 text-slate-500 font-mono">
+                {mentionSuggestions.length} in room
+              </span>
             </div>
             <div className="space-y-1">
               {mentionSuggestions.map((u) => (
@@ -595,7 +590,7 @@ export const EscalationChat = () => {
           <div className="flex items-center justify-between text-[10px] text-slate-400 px-1">
             <span className="flex items-center gap-1">
               <AtSign size={10} className="text-primary" />
-              Tip: Type <strong>@</strong> to mention any worker, team leader, or creator
+              Tip: Type <strong>@</strong> to mention someone in this chat
             </span>
           </div>
         </form>

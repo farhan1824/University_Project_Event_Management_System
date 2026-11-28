@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useEvent } from '../../context/EventContext';
 import { useSocket } from '../../context/SocketContext';
-import { activityAPI } from '../../services/api';
+import { activityAPI, eventAPI } from '../../services/api';
 import HealthBadge from '../../components/HealthBadge';
 import CreateEventModal from '../../components/CreateEventModal';
 import AddDepartmentModal from '../../components/AddDepartmentModal';
@@ -10,6 +10,7 @@ import UserRoleManagementModal from '../../components/UserRoleManagementModal';
 import CollaborationManagerModal from '../../components/CollaborationManagerModal';
 import { 
   CheckCircle, 
+  CheckCircle2,
   Clock, 
   AlertOctagon, 
   AlertTriangle, 
@@ -24,7 +25,8 @@ import {
   Sparkles,
   ShieldCheck,
   CalendarPlus,
-  ArrowRight
+  ArrowRight,
+  Archive
 } from 'lucide-react';
 
 export const EventCreatorDashboard = () => {
@@ -37,6 +39,8 @@ export const EventCreatorDashboard = () => {
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const [isRoleModalOpen, setIsRoleModalOpen] = useState(false);
   const [isCollabModalOpen, setIsCollabModalOpen] = useState(false);
+  const [isCompleteModalOpen, setIsCompleteModalOpen] = useState(false);
+  const [completingEvent, setCompletingEvent] = useState(false);
 
   // Fetch activity log
   useEffect(() => {
@@ -55,6 +59,24 @@ export const EventCreatorDashboard = () => {
       }
     } catch (e) {
       console.error(e);
+    }
+  };
+
+  // Mark event as completed & schedule 3-month auto-deletion
+  const handleCompleteEvent = async () => {
+    if (!selectedEventId) return;
+    try {
+      setCompletingEvent(true);
+      const res = await eventAPI.complete(selectedEventId);
+      if (res.data.success) {
+        refreshEventData();
+        setIsCompleteModalOpen(false);
+      }
+    } catch (err) {
+      console.error('Failed to complete event:', err);
+      alert(err.response?.data?.message || 'Failed to complete event');
+    } finally {
+      setCompletingEvent(false);
     }
   };
 
@@ -155,6 +177,19 @@ export const EventCreatorDashboard = () => {
 
           {/* Quick Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 pt-2 lg:pt-0">
+            {event.status === 'COMPLETED' ? (
+              <span className="badge badge-sm bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-[11px] font-bold gap-1 py-2 px-2.5">
+                <CheckCircle2 size={13} className="text-emerald-300" /> Event Completed
+              </span>
+            ) : (
+              <button
+                onClick={() => setIsCompleteModalOpen(true)}
+                className="btn btn-sm bg-rose-600/80 hover:bg-rose-600 text-white border border-rose-400/30 rounded-xl font-bold gap-1.5 touch-active"
+                title="Mark Event as Completed & schedule 3-month auto-deletion"
+              >
+                <CheckCircle2 size={15} /> Complete Event
+              </button>
+            )}
             <button
               onClick={() => setIsCollabModalOpen(true)}
               className="btn btn-sm bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:from-emerald-600 hover:to-teal-700 rounded-xl font-bold shadow-md border-none gap-1.5 touch-active"
@@ -188,6 +223,27 @@ export const EventCreatorDashboard = () => {
             </button>
           </div>
         </div>
+
+        {/* 3-Month Data Retention Banner (Only shown when marked COMPLETED) */}
+        {event.status === 'COMPLETED' && (
+          <div className="mt-4 p-3.5 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-100 flex items-start gap-3 relative z-10 shadow-lg">
+            <AlertTriangle size={18} className="text-amber-300 shrink-0 mt-0.5" />
+            <div className="text-xs space-y-0.5">
+              <p className="font-bold text-sm text-white flex items-center gap-2">
+                <span>Event Finalized & Completed</span>
+                <span className="badge badge-xs bg-amber-400 text-amber-950 font-bold">3-Month Retention</span>
+              </p>
+              <p className="text-amber-100/90 leading-relaxed">
+                This event has been marked as Completed. In accordance with data retention policies, all event tasks, proofs, chats, and records are scheduled for automatic permanent deletion on{' '}
+                <strong className="text-white underline">
+                  {event.scheduledDeletionAt 
+                    ? new Date(event.scheduledDeletionAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+                    : 'in 3 months'}
+                </strong>.
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* Health Advisory Banner */}
         <div className={`mt-5 p-3 rounded-2xl border text-xs flex items-center gap-2.5 relative z-10 ${
@@ -505,6 +561,63 @@ export const EventCreatorDashboard = () => {
       <CreateTaskModal isOpen={isTaskModalOpen} onClose={() => setIsTaskModalOpen(false)} />
       <UserRoleManagementModal isOpen={isRoleModalOpen} onClose={() => setIsRoleModalOpen(false)} />
       <CollaborationManagerModal isOpen={isCollabModalOpen} onClose={() => setIsCollabModalOpen(false)} />
+
+      {/* Complete Event Confirmation Modal (Enforces 3-month automatic data deletion policy) */}
+      {isCompleteModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-md shadow-2xl p-6 text-left animate-in zoom-in-95 duration-150">
+            <div className="flex items-center gap-3 text-rose-600 mb-3">
+              <div className="p-3 bg-rose-50 text-rose-600 rounded-2xl border border-rose-100 shrink-0">
+                <AlertTriangle size={24} />
+              </div>
+              <div>
+                <h3 className="font-display font-extrabold text-lg text-slate-900">
+                  Mark Event as Completed?
+                </h3>
+                <p className="text-xs text-slate-500">Finalize operations & initiate retention schedule</p>
+              </div>
+            </div>
+
+            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-700 space-y-2 mb-5">
+              <p className="font-bold text-slate-900">⚠️ Automated Data Deletion Policy:</p>
+              <p>
+                Marking this event as <strong>Completed</strong> finalizes all active operations and team tasks.
+              </p>
+              <p className="text-rose-600 font-semibold leading-relaxed">
+                In accordance with system policy, all associated records (tasks, photo proofs, issues, chat threads, departments, and logs) will be automatically and permanently deleted in 3 months (90 days).
+              </p>
+              <p className="text-slate-500 italic">
+                No data is deleted and no countdown runs until you confirm this action.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                disabled={completingEvent}
+                onClick={() => setIsCompleteModalOpen(false)}
+                className="btn btn-sm btn-ghost rounded-xl text-slate-600"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={completingEvent}
+                onClick={handleCompleteEvent}
+                className="btn btn-sm bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow-md shadow-rose-600/20 gap-1.5 border-none"
+              >
+                {completingEvent ? (
+                  <span className="loading loading-spinner loading-xs"></span>
+                ) : (
+                  <>
+                    <CheckCircle2 size={16} /> Confirm & Mark Completed
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

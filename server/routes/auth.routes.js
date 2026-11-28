@@ -13,7 +13,35 @@ router.get('/users', authMiddleware, async (req, res) => {
   try {
     let userFilter = {};
 
-    if (req.user.role === 'EVENT_CREATOR') {
+    if (req.user.role === 'MASTER_ADMIN') {
+      // Find all users who are currently under someone (members or leaders in any department)
+      const allMemberships = await TeamMembership.find().select('userId').lean();
+      const allDepts = await Department.find({ leaderId: { $ne: null } }).select('leaderId').lean();
+
+      const underSomeoneUserIds = new Set();
+      allMemberships.forEach(m => {
+        if (m.userId) underSomeoneUserIds.add(m.userId.toString());
+      });
+      allDepts.forEach(d => {
+        if (d.leaderId) underSomeoneUserIds.add(d.leaderId.toString());
+      });
+
+      // Master Admin ONLY sees users who are NOT under someone, OR who are already EVENT_CREATOR
+      userFilter = {
+        $and: [
+          { role: { $ne: 'MASTER_ADMIN' } },
+          {
+            $or: [
+              { role: 'EVENT_CREATOR' },
+              {
+                _id: { $nin: Array.from(underSomeoneUserIds) },
+                role: 'WORKER'
+              }
+            ]
+          }
+        ]
+      };
+    } else if (req.user.role === 'EVENT_CREATOR') {
       // Find all events owned by or collaborated with this creator
       const myEvents = await Event.find({
         $or: [
@@ -128,10 +156,12 @@ router.post('/login', async (req, res) => {
       ]
     });
 
+    const adminEmail = (process.env.ADMIN_EMAIL || 'test123@test.com').toLowerCase().trim();
+    const isMasterAdmin = normalizedEmail === adminEmail;
+
     if (!user) {
-      // The very first user to register on the platform becomes the EVENT_CREATOR (Super Admin)
-      const userCount = await User.countDocuments();
-      const assignedRole = userCount === 0 ? 'EVENT_CREATOR' : 'WORKER';
+      // Designated Admin email is MASTER_ADMIN, all other users register as WORKER (no auto first-user creator)
+      const assignedRole = isMasterAdmin ? 'MASTER_ADMIN' : 'WORKER';
 
       user = await User.create({
         authId: uid || null,
@@ -147,6 +177,10 @@ router.post('/login', async (req, res) => {
     } else {
       // Update details if provided
       let changed = false;
+      if (isMasterAdmin && user.role !== 'MASTER_ADMIN') {
+        user.role = 'MASTER_ADMIN';
+        changed = true;
+      }
       if (uid && !user.authId) { user.authId = uid; changed = true; }
       if (avatar && !user.avatar) { user.avatar = avatar; changed = true; }
       if (name && user.name === user.email.split('@')[0]) { user.name = name; changed = true; }
@@ -163,8 +197,8 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// Event Creator Only: Promote / Demote User Role
-router.put('/users/:id/role', authMiddleware, requireRole('EVENT_CREATOR'), async (req, res) => {
+// Role Management (Master Admin promotes Event Creators; Event Creators manage Team Leaders)
+router.put('/users/:id/role', authMiddleware, requireRole('MASTER_ADMIN', 'EVENT_CREATOR'), async (req, res) => {
   try {
     const { role } = req.body;
     const targetUser = await User.findById(req.params.id);
@@ -173,11 +207,19 @@ router.put('/users/:id/role', authMiddleware, requireRole('EVENT_CREATOR'), asyn
       return res.status(404).json({ success: false, message: 'User not found' });
     }
 
-    if (targetUser.role === 'EVENT_CREATOR' && role !== 'EVENT_CREATOR') {
-      const creatorCount = await User.countDocuments({ role: 'EVENT_CREATOR' });
-      if (creatorCount <= 1) {
-        return res.status(400).json({ success: false, message: 'Cannot demote the sole Event Creator' });
-      }
+    // Only MASTER_ADMIN can promote a user to EVENT_CREATOR
+    if (role === 'EVENT_CREATOR' && req.user.role !== 'MASTER_ADMIN') {
+      return res.status(403).json({ success: false, message: 'Only the Master Admin can appoint Event Creators' });
+    }
+
+    // Only MASTER_ADMIN can demote an EVENT_CREATOR
+    if (targetUser.role === 'EVENT_CREATOR' && role !== 'EVENT_CREATOR' && req.user.role !== 'MASTER_ADMIN') {
+      return res.status(403).json({ success: false, message: 'Only the Master Admin can demote Event Creators' });
+    }
+
+    // Target cannot be changed to MASTER_ADMIN via API
+    if (role === 'MASTER_ADMIN') {
+      return res.status(403).json({ success: false, message: 'Master Admin role cannot be assigned via API' });
     }
 
     targetUser.role = role;

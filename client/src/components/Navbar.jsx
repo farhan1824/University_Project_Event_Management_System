@@ -225,7 +225,7 @@ export const Navbar = () => {
               <div className="hidden sm:flex flex-col text-left pr-1 leading-tight">
                 <span className="text-xs font-bold text-slate-800 truncate max-w-[120px]">{user?.name}</span>
                 <span className="text-[10px] font-mono font-extrabold text-primary uppercase tracking-wide mt-0.5">
-                  {user?.role === 'EVENT_CREATOR' ? '👑 CREATOR' : user?.role === 'TEAM_LEADER' ? '👔 LEADER' : '👷 WORKER'}
+                  {user?.role === 'MASTER_ADMIN' ? '🛡️ MASTER ADMIN' : user?.role === 'EVENT_CREATOR' ? '👑 CREATOR' : user?.role === 'TEAM_LEADER' ? '👔 LEADER' : '👷 WORKER'}
                 </span>
               </div>
               <ChevronDown size={14} className="text-slate-400 shrink-0 ml-0.5" />

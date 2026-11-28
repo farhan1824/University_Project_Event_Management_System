@@ -7,7 +7,7 @@ const userSchema = new mongoose.Schema({
   phone: { type: String, default: null, trim: true },
   role: { 
     type: String, 
-    enum: ['EVENT_CREATOR', 'TEAM_LEADER', 'WORKER'], 
+    enum: ['MASTER_ADMIN', 'EVENT_CREATOR', 'TEAM_LEADER', 'WORKER'], 
     default: 'WORKER',
     required: true 
   },

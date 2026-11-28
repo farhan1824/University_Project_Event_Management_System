@@ -72,7 +72,14 @@ router.get('/:id', authMiddleware, async (req, res) => {
     // Only include Event Creator if the issue has been escalated!
     let creator = null;
     if (issue.isEscalated) {
-      creator = await User.findOne({ role: 'EVENT_CREATOR' }, 'name role phone avatar email').lean();
+      const Event = require('../models/Event');
+      const event = await Event.findById(issue.eventId).lean();
+      if (event && event.createdBy) {
+        creator = await User.findById(event.createdBy, 'name role phone avatar email').lean();
+      }
+      if (!creator) {
+        creator = await User.findOne({ role: 'EVENT_CREATOR' }, 'name role phone avatar email').lean();
+      }
     }
 
     res.json({
