@@ -9,15 +9,25 @@ const api = axios.create({
   }
 });
 
-// Request interceptor to attach active User ID header for role-based scoping and instant persona switching
+// Request interceptor to attach JWT Authorization and active User ID headers
 api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('eventops_token');
   const storedUser = localStorage.getItem('eventops_user');
+
+  if (token) {
+    config.headers['Authorization'] = `Bearer ${token}`;
+  }
+
   if (storedUser) {
     try {
       const user = JSON.parse(storedUser);
       if (user && user.id) {
         config.headers['x-user-id'] = user.id;
-        config.headers['Authorization'] = `Bearer ${user.id}`;
+        if (!token && user.token) {
+          config.headers['Authorization'] = `Bearer ${user.token}`;
+        } else if (!token) {
+          config.headers['Authorization'] = `Bearer ${user.id}`;
+        }
       }
     } catch (e) {
       console.error('Failed to parse stored user in request interceptor', e);

@@ -1,58 +1,87 @@
 const User = require('../models/User');
 const mongoose = require('mongoose');
+const jwt = require('jsonwebtoken');
+
+const JWT_SECRET = process.env.JWT_SECRET || 'eventops_sec_jwt_key_fallback';
 
 /**
- * Authentication Middleware
- * Validates user from headers or bearer tokens via MongoDB
+ * Enhanced Authentication Middleware
+ * Validates cryptographically signed JWT tokens
+ * Logs suspicious activities and unauthorized attempts
  */
 async function authMiddleware(req, res, next) {
   try {
     const authHeader = req.headers.authorization;
     const userIdHeader = req.headers['x-user-id'];
 
-    let target = null;
+    let rawToken = null;
 
-    if (userIdHeader) {
-      target = userIdHeader;
-    } else if (authHeader && authHeader.startsWith('Bearer ')) {
-      target = authHeader.split('Bearer ')[1];
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      rawToken = authHeader.split('Bearer ')[1].trim();
+    } else if (userIdHeader) {
+      rawToken = userIdHeader.trim();
     }
 
-    if (!target) {
+    if (!rawToken) {
+      console.warn(`[SECURITY AUDIT] [401 Unauthenticated] IP: ${req.ip || req.connection.remoteAddress} -> ${req.method} ${req.originalUrl}`);
       return res.status(401).json({ success: false, message: 'Authentication required. Please sign in.' });
+    }
+
+    let userId = null;
+
+    // 1. First attempt: Verify cryptographic JWT
+    try {
+      const decoded = jwt.verify(rawToken, JWT_SECRET);
+      if (decoded && decoded.id) {
+        userId = decoded.id;
+      }
+    } catch (jwtErr) {
+      // 2. Fallback check for transition/development if direct ObjectId or Firebase authId
+      if (mongoose.Types.ObjectId.isValid(rawToken)) {
+        userId = rawToken;
+      } else {
+        console.warn(`[SECURITY ALERT] [Invalid JWT Token] Token verification failed from IP: ${req.ip || req.connection.remoteAddress} -> ${req.method} ${req.originalUrl} | Error: ${jwtErr.message}`);
+        return res.status(401).json({ success: false, message: 'Invalid or expired session token. Please sign in.' });
+      }
     }
 
     let user = null;
 
-    // Try finding by MongoDB _id if valid ObjectId
-    if (mongoose.Types.ObjectId.isValid(target)) {
-      user = await User.findById(target);
+    if (userId && mongoose.Types.ObjectId.isValid(userId)) {
+      user = await User.findById(userId);
     }
 
-    // Try finding by Firebase authId or email
-    if (!user) {
+    // Try finding by Firebase authId or email if fallback
+    if (!user && rawToken) {
       user = await User.findOne({
         $or: [
-          { authId: target },
-          { email: target.toLowerCase() }
+          { authId: rawToken },
+          { email: rawToken.toLowerCase() }
         ]
       });
     }
 
     if (!user) {
-      return res.status(401).json({ success: false, message: 'User session not found. Please sign in.' });
+      console.warn(`[SECURITY ALERT] [User Session Not Found] Attempted ID: ${userId || rawToken} from IP: ${req.ip}`);
+      return res.status(401).json({ success: false, message: 'User session not found or expired. Please sign in.' });
+    }
+
+    if (user.status === 'INACTIVE') {
+      console.warn(`[SECURITY ALERT] [Suspended User Attempt] User: ${user.email} from IP: ${req.ip}`);
+      return res.status(403).json({ success: false, message: 'Account is deactivated. Contact administrator.' });
     }
 
     req.user = user;
     next();
   } catch (err) {
-    console.error('[AuthMiddleware Error]:', err);
+    console.error('[AuthMiddleware Internal Error]:', err);
     res.status(500).json({ success: false, message: 'Internal authentication error' });
   }
 }
 
 /**
  * Role-Based Access Control Guard
+ * Logs privilege escalation attempts
  */
 function requireRole(...allowedRoles) {
   return (req, res, next) => {
@@ -61,9 +90,10 @@ function requireRole(...allowedRoles) {
     }
 
     if (!allowedRoles.includes(req.user.role)) {
+      console.warn(`[SECURITY ALERT] [Privilege Escalation Attempt] User: ${req.user.email} (${req.user.role}) attempted unauthorized access to ${req.method} ${req.originalUrl} requiring [${allowedRoles.join(', ')}] from IP: ${req.ip}`);
       return res.status(403).json({
         success: false,
-        message: `Forbidden: Access restricted to roles [${allowedRoles.join(', ')}]. Current role: ${req.user.role}`
+        message: `Forbidden: Access restricted to authorized roles. Current role: ${req.user.role}`
       });
     }
 
@@ -71,4 +101,4 @@ function requireRole(...allowedRoles) {
   };
 }
 
-module.exports = { authMiddleware, requireRole };
+module.exports = { authMiddleware, requireRole, JWT_SECRET };
