@@ -1,11 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const Department = require('../models/Department');
 const TeamMembership = require('../models/TeamMembership');
 const ActivityLog = require('../models/ActivityLog');
-const { authMiddleware, requireRole, JWT_SECRET } = require('../middleware/auth');
+const { authMiddleware, requireRole } = require('../middleware/auth');
 
 const Event = require('../models/Event');
 
@@ -191,23 +190,7 @@ router.post('/login', async (req, res) => {
       }
     }
 
-    // Generate cryptographically signed JWT token with 7-day expiration
-    const token = jwt.sign(
-      {
-        id: user._id.toString(),
-        email: user.email,
-        role: user.role
-      },
-      JWT_SECRET,
-      { expiresIn: '7d' }
-    );
-
-    res.json({
-      success: true,
-      data: user,
-      token,
-      message: 'Authenticated successfully'
-    });
+    res.json({ success: true, data: user, message: 'Authenticated successfully' });
   } catch (err) {
     console.error(err);
     res.status(500).json({ success: false, message: 'Authentication error' });
@@ -218,14 +201,6 @@ router.post('/login', async (req, res) => {
 router.put('/users/:id/role', authMiddleware, requireRole('MASTER_ADMIN', 'EVENT_CREATOR'), async (req, res) => {
   try {
     const { role } = req.body;
-    
-    // Server-side validation for allowed roles
-    const validRoles = ['EVENT_CREATOR', 'TEAM_LEADER', 'WORKER'];
-    if (!validRoles.includes(role)) {
-      console.warn(`[SECURITY ALERT] [Invalid Role Assignment Attempt] User ${req.user.email} attempted to assign invalid role: ${role}`);
-      return res.status(400).json({ success: false, message: `Invalid role. Must be one of: ${validRoles.join(', ')}` });
-    }
-
     const targetUser = await User.findById(req.params.id);
 
     if (!targetUser) {
@@ -234,19 +209,16 @@ router.put('/users/:id/role', authMiddleware, requireRole('MASTER_ADMIN', 'EVENT
 
     // Only MASTER_ADMIN can promote a user to EVENT_CREATOR
     if (role === 'EVENT_CREATOR' && req.user.role !== 'MASTER_ADMIN') {
-      console.warn(`[SECURITY ALERT] [Unauthorized Promotion Attempt] Non-admin ${req.user.email} attempted to promote ${targetUser.email} to EVENT_CREATOR`);
       return res.status(403).json({ success: false, message: 'Only the Master Admin can appoint Event Creators' });
     }
 
     // Only MASTER_ADMIN can demote an EVENT_CREATOR
     if (targetUser.role === 'EVENT_CREATOR' && role !== 'EVENT_CREATOR' && req.user.role !== 'MASTER_ADMIN') {
-      console.warn(`[SECURITY ALERT] [Unauthorized Demotion Attempt] Non-admin ${req.user.email} attempted to demote ${targetUser.email} from EVENT_CREATOR`);
       return res.status(403).json({ success: false, message: 'Only the Master Admin can demote Event Creators' });
     }
 
     // Target cannot be changed to MASTER_ADMIN via API
     if (role === 'MASTER_ADMIN') {
-      console.warn(`[SECURITY ALERT] [Master Admin Takeover Attempt] ${req.user.email} attempted to assign MASTER_ADMIN to ${targetUser.email}`);
       return res.status(403).json({ success: false, message: 'Master Admin role cannot be assigned via API' });
     }
 

@@ -26,12 +26,8 @@ export const AuthProvider = ({ children }) => {
               uid: fbUser.uid
             });
             if (res.data.success) {
-              const userData = { ...res.data.data, token: res.data.token };
-              setUser(userData);
-              localStorage.setItem('eventops_user', JSON.stringify(userData));
-              if (res.data.token) {
-                localStorage.setItem('eventops_token', res.data.token);
-              }
+              setUser(res.data.data);
+              localStorage.setItem('eventops_user', JSON.stringify(res.data.data));
             }
           } catch (e) {
             console.error('[AuthSync] Error syncing Firebase user:', e);
@@ -40,7 +36,6 @@ export const AuthProvider = ({ children }) => {
         } else {
           // No active Firebase session
           localStorage.removeItem('eventops_user');
-          localStorage.removeItem('eventops_token');
           setUser(null);
         }
         setLoading(false);
@@ -67,13 +62,9 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await authAPI.login(userData);
       if (res.data.success) {
-        const fullUser = { ...res.data.data, token: res.data.token };
-        setUser(fullUser);
-        localStorage.setItem('eventops_user', JSON.stringify(fullUser));
-        if (res.data.token) {
-          localStorage.setItem('eventops_token', res.data.token);
-        }
-        return fullUser;
+        setUser(res.data.data);
+        localStorage.setItem('eventops_user', JSON.stringify(res.data.data));
+        return res.data.data;
       }
     } catch (err) {
       console.error('Login error:', err);
@@ -92,7 +83,6 @@ export const AuthProvider = ({ children }) => {
     }
     setUser(null);
     localStorage.removeItem('eventops_user');
-    localStorage.removeItem('eventops_token');
   };
 
   // Update user in state and localStorage

@@ -1,13 +1,8 @@
-const path = require('path');
-require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 require('dotenv').config();
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const cors = require('cors');
-const helmet = require('helmet');
-const rateLimit = require('express-rate-limit');
-const mongoSanitize = require('express-mongo-sanitize');
 const connectDB = require('./config/db');
 const { setupSocketIO } = require('./socket/socketHandler');
 
@@ -17,93 +12,22 @@ connectDB();
 const app = express();
 const server = http.createServer(app);
 
-// Enable trust proxy for 1 hop reverse proxies (Render, Cloudflare, Heroku)
-app.set('trust proxy', 1);
-
-// 1. HTTP Security Headers (Helmet)
-app.use(helmet({
-  contentSecurityPolicy: {
-    directives: {
-      defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'"],
-      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-      fontSrc: ["'self'", "https://fonts.gstatic.com"],
-      imgSrc: ["'self'", "data:", "https://api.dicebear.com", "https://*.googleusercontent.com"],
-      connectSrc: ["'self'", "https://*.firebaseio.com", "https://*.googleapis.com", "https://university-project-event-management.onrender.com", "http://localhost:*", "ws://localhost:*", "wss://*"]
-    }
-  },
-  crossOriginEmbedderPolicy: false,
-  hsts: {
-    maxAge: 31536000,
-    includeSubDomains: true,
-    preload: true
-  }
-}));
-
-// 2. Strict CORS Configuration
-const allowedOrigins = [
-  'http://localhost:3000',
-  'http://localhost:5173',
-  'http://127.0.0.1:3000',
-  'http://127.0.0.1:5173',
-  'https://university-project-dc5bd.web.app',
-  'https://university-project-dc5bd.firebaseapp.com',
-  process.env.CLIENT_URL
-].filter(Boolean);
-
-const corsOptions = {
-  origin: (origin, callback) => {
-    // Allow non-browser requests (e.g. mobile, curl, server-to-server) or exact matches in whitelist
-    if (!origin || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-    console.warn(`[SECURITY ALERT] [CORS Blocked] Unauthorized Origin: ${origin}`);
-    return callback(new Error('Blocked by CORS policy: Origin not allowed'));
-  },
-  credentials: true,
+// Cross-Origin Resource Sharing
+app.use(cors({
+  origin: '*',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'x-user-id']
-};
+}));
 
-app.use(cors(corsOptions));
+app.use(express.json({ limit: '25mb' }));
+app.use(express.urlencoded({ limit: '25mb', extended: true }));
 
-// 3. Rate Limiting Protection
-// Global API limiter: 500 requests per 15 minutes
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 500,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    success: false,
-    message: 'Too many requests from this IP address. Please try again after 15 minutes.'
-  }
-});
-app.use('/api/', apiLimiter);
-
-// Strict Authentication brute-force defense: 30 requests per 15 minutes
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 30,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    success: false,
-    message: 'Too many login attempts. Please try again after 15 minutes.'
-  }
-});
-app.use('/api/auth/login', authLimiter);
-
-// 4. Payload Size Limits & JSON Parsing (Restricted to 5MB to prevent memory exhaustion DOS)
-app.use(express.json({ limit: '5mb' }));
-app.use(express.urlencoded({ limit: '5mb', extended: true }));
-
-// 5. NoSQL Injection Prevention (Sanitize inputs by removing keys starting with $ or containing .)
-app.use(mongoSanitize());
-
-// 6. Setup Socket.io for Real-time chat & live status sync
+// Setup Socket.io for Real-time chat & live status sync
 const io = new Server(server, {
-  cors: corsOptions
+  cors: {
+    origin: '*',
+    methods: ['GET', 'POST']
+  }
 });
 
 // Pass IO instance to socket handler
@@ -151,8 +75,8 @@ app.get('/', (req, res) => {
       <div class="card">
         <span class="badge">● Server Active & WebSockets Ready</span>
         <h1>🍃 EventOps MongoDB API Server</h1>
-        <p>This is the hardened backend REST & Socket.io server backed by <strong>MongoDB</strong>.</p>
-        <a href="https://university-project-dc5bd.web.app" class="btn">🚀 Open EventOps Web Application</a>
+        <p>This is the backend REST & Socket.io server running on <code>http://localhost:5000</code> backed by <strong>MongoDB</strong>.</p>
+        <a href="http://localhost:3000" class="btn">🚀 Open React Frontend App (Port 3000)</a>
         <div class="links">
           <a href="/api/health" target="_blank">Health Check</a>
           <a href="/api/events" target="_blank">Events API</a>
@@ -168,35 +92,9 @@ app.get('/', (req, res) => {
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'OK',
-    message: 'Event Operations MongoDB Server is running securely',
+    message: 'Event Operations MongoDB Server is running',
     database: 'MongoDB (Mongoose)',
-    security: {
-      helmet: 'enabled',
-      rateLimiter: 'enabled',
-      cors: 'restricted',
-      noSqlSanitization: 'enabled',
-      jwtAuth: 'enabled'
-    },
     timestamp: new Date().toISOString()
-  });
-});
-
-// 7. Centralized Error Handler (Blocks sensitive stack trace leaks in production)
-app.use((err, req, res, next) => {
-  console.error(`[Server Error Caught]:`, err.message);
-
-  if (err.message && err.message.includes('CORS policy')) {
-    return res.status(403).json({
-      success: false,
-      message: 'Access denied: Cross-origin request blocked by security policy.'
-    });
-  }
-
-  const isProduction = process.env.NODE_ENV === 'production';
-  res.status(err.status || 500).json({
-    success: false,
-    message: isProduction ? 'An unexpected error occurred. Please try again later.' : err.message,
-    ...(isProduction ? {} : { stack: err.stack })
   });
 });
 
@@ -206,7 +104,6 @@ server.listen(PORT, () => {
   console.log(`====================================================`);
   console.log(`🚀 Event Operations Server running on http://localhost:${PORT}`);
   console.log(`🍃 Persistence Layer: MongoDB (Mongoose)`);
-  console.log(`🛡️ Security Hardened: Helmet, CORS, RateLimiter, JWT, NoSQL-Sanitizer`);
   console.log(`⚡ WebSockets ready for real-time collaboration`);
   console.log(`====================================================`);
 });
