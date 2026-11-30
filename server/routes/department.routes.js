@@ -19,6 +19,11 @@ router.get('/', authMiddleware, async (req, res) => {
     if (req.user.role === 'TEAM_LEADER' && !leaderId && !eventId) {
       filter.leaderId = req.user._id;
     }
+    if (req.user.role === 'WORKER') {
+      const myMemberships = await TeamMembership.find({ userId: req.user._id }).select('departmentId').lean();
+      const myDeptIds = myMemberships.map(m => m.departmentId);
+      filter._id = { $in: myDeptIds };
+    }
 
     const departments = await Department.find(filter).populate('leaderId', 'name email phone avatar').lean();
     const tasks = await Task.find(eventId ? { eventId } : {}).lean();

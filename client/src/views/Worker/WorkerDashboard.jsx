@@ -24,7 +24,7 @@ import {
 
 export const WorkerDashboard = () => {
   const { user } = useAuth();
-  const { selectedEventId, refreshEventData } = useEvent();
+  const { events, selectedEventId, refreshEventData } = useEvent();
   const { socket, openIssueChat } = useSocket();
 
   const [myTasks, setMyTasks] = useState([]);
@@ -53,6 +53,9 @@ export const WorkerDashboard = () => {
   useEffect(() => {
     if (selectedEventId && user) {
       loadMyTasks();
+    } else {
+      setMyTasks([]);
+      setLoading(false);
     }
   }, [selectedEventId, user]);
 
@@ -82,6 +85,56 @@ export const WorkerDashboard = () => {
   );
   const pendingTasks = myTasks.filter(t => t.status === 'NOT_STARTED');
   const completedTasks = myTasks.filter(t => t.status === 'COMPLETED');
+
+  // If worker is not assigned or involved in any events yet, display clean unassigned state
+  if (!loading && events.length === 0) {
+    return (
+      <div className="max-w-xl mx-auto space-y-5 pb-24 text-left">
+        {/* Unassigned Worker Greeting */}
+        <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 text-white rounded-3xl p-6 shadow-xl shadow-slate-900/20 relative overflow-hidden">
+          <div className="flex items-center justify-between">
+            <span className="bg-white/10 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase text-indigo-200">
+              👷 Ground Operations
+            </span>
+            <span className="text-xs font-mono font-semibold text-slate-400 bg-white/5 px-2.5 py-0.5 rounded-full">
+              Status: Available
+            </span>
+          </div>
+
+          <h1 className="font-display font-black text-2xl sm:text-3xl text-white mt-3 leading-tight">
+            Welcome, {user.name}
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+            Your worker profile is active and ready for event assignments.
+          </p>
+        </div>
+
+        {/* Clean Empty State Notice */}
+        <div className="bg-white rounded-3xl border border-dashed border-slate-200 p-8 shadow-xs text-center space-y-4">
+          <div className="w-16 h-16 rounded-3xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto shadow-inner">
+            <Layers size={30} />
+          </div>
+          <div className="space-y-1.5 max-w-sm mx-auto">
+            <h2 className="font-display font-black text-lg text-slate-900">
+              No Active Event Assignments
+            </h2>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              You are not currently enrolled in any active events. You will only see events and operational tasks once an organizer or team leader assigns you to their team.
+            </p>
+          </div>
+
+          <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 text-xs text-slate-600 max-w-sm mx-auto text-left space-y-1.5">
+            <div className="font-bold text-slate-800 flex items-center gap-1.5">
+              <span>🔔</span> Real-Time Updates
+            </div>
+            <p className="text-slate-500">
+              As soon as a Team Leader adds you to a department or delegates an operational task to you, your active event, tasks, and live coordination chat will automatically appear here.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-xl mx-auto space-y-5 pb-24 text-left">

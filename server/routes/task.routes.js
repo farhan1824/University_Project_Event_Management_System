@@ -18,6 +18,9 @@ router.get('/', authMiddleware, async (req, res) => {
     if (assignedTo) filter.assignedTo = assignedTo;
     if (myTasksOnly === 'true') filter.assignedTo = req.user._id;
     if (status) filter.status = status;
+    if (req.user.role === 'WORKER') {
+      filter.assignedTo = req.user._id;
+    }
 
     const tasks = await Task.find(filter)
       .populate('departmentId', 'name colorCode')

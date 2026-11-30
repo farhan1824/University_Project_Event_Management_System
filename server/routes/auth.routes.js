@@ -163,17 +163,30 @@ router.post('/login', async (req, res) => {
       // Designated Admin email is MASTER_ADMIN, all other users register as WORKER (no auto first-user creator)
       const assignedRole = isMasterAdmin ? 'MASTER_ADMIN' : 'WORKER';
 
-      user = await User.create({
-        authId: uid || null,
-        name: name || email.split('@')[0],
-        email: normalizedEmail,
-        phone: phone || null,
-        role: assignedRole,
-        avatar: avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name || email)}`,
-        status: 'ACTIVE'
-      });
-
-      console.log(`[Auth MongoDB] Created user: ${user.name} (${user.email}) as ${user.role}`);
+      try {
+        user = await User.create({
+          authId: uid || null,
+          name: name || email.split('@')[0],
+          email: normalizedEmail,
+          phone: phone || null,
+          role: assignedRole,
+          avatar: avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name || email)}`,
+          status: 'ACTIVE'
+        });
+        console.log(`[Auth MongoDB] Created user: ${user.name} (${user.email}) as ${user.role}`);
+      } catch (createErr) {
+        // Handle concurrent registration race condition (E11000 duplicate key error)
+        if (createErr.code === 11000) {
+          user = await User.findOne({
+            $or: [
+              { email: normalizedEmail },
+              ...(uid ? [{ authId: uid }] : [])
+            ]
+          });
+        } else {
+          throw createErr;
+        }
+      }
     } else {
       // Update details if provided
       let changed = false;

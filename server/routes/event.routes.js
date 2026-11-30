@@ -145,13 +145,15 @@ router.get('/', authMiddleware, async (req, res) => {
     } else if (req.user.role === 'TEAM_LEADER' || req.user.role === 'WORKER') {
       const leadingDepts = await Department.find({ leaderId: req.user._id }).select('eventId').lean();
       const memberships = await TeamMembership.find({ userId: req.user._id }).select('eventId').lean();
+      const assignedTasks = await Task.find({ assignedTo: req.user._id }).select('eventId').lean();
       const eventIds = [
         ...leadingDepts.map(d => d.eventId),
-        ...memberships.map(m => m.eventId)
-      ];
-      if (eventIds.length > 0) {
-        eventFilter = { _id: { $in: eventIds } };
-      }
+        ...memberships.map(m => m.eventId),
+        ...assignedTasks.map(t => t.eventId)
+      ].filter(Boolean);
+
+      // Strictly restrict to only events where the user is an active participant
+      eventFilter = { _id: { $in: eventIds } };
     }
 
     const events = await Event.find(eventFilter).sort({ createdAt: -1 }).lean();
@@ -175,12 +177,29 @@ router.get('/', authMiddleware, async (req, res) => {
   }
 });
 
-// Get single event by ID
+// Get single event by ID (Protected by role assignment check)
 router.get('/:id', authMiddleware, async (req, res) => {
   try {
     const event = await Event.findById(req.params.id).lean();
     if (!event) {
       return res.status(404).json({ success: false, message: 'Event not found' });
+    }
+
+    // Role check: If WORKER or TEAM_LEADER, verify they are assigned to this event
+    if (req.user.role === 'WORKER' || req.user.role === 'TEAM_LEADER') {
+      const leadingDepts = await Department.find({ eventId: event._id, leaderId: req.user._id }).select('_id').lean();
+      const memberships = await TeamMembership.find({ eventId: event._id, userId: req.user._id }).select('_id').lean();
+      const assignedTasks = await Task.find({ eventId: event._id, assignedTo: req.user._id }).select('_id').lean();
+
+      if (leadingDepts.length === 0 && memberships.length === 0 && assignedTasks.length === 0) {
+        return res.status(403).json({ success: false, message: 'Access denied: You are not assigned to this event' });
+      }
+    } else if (req.user.role === 'EVENT_CREATOR') {
+      const isOwner = event.createdBy.toString() === req.user._id.toString();
+      const isCollaborator = event.collaborators && event.collaborators.some(c => c.toString() === req.user._id.toString());
+      if (!isOwner && !isCollaborator) {
+        return res.status(403).json({ success: false, message: 'Access denied: You do not have access to this event' });
+      }
     }
 
     const healthData = await calculateEventHealth(event._id);

@@ -5,7 +5,8 @@ import {
   googleProvider, 
   signInWithPopup, 
   signInWithEmailAndPassword, 
-  createUserWithEmailAndPassword 
+  createUserWithEmailAndPassword,
+  updateProfile
 } from '../../firebase/firebaseConfig';
 import { LogIn, UserPlus, AlertCircle, Mail, Lock, User, Phone, CheckCircle2 } from 'lucide-react';
 
@@ -57,13 +58,22 @@ export const LoginView = () => {
         // 1. Create User in Firebase Auth
         const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
         firebaseUser = userCredential.user;
+
+        // 2. Persist Display Name in Firebase User Profile
+        if (name && name.trim()) {
+          try {
+            await updateProfile(firebaseUser, { displayName: name.trim() });
+          } catch (profErr) {
+            console.warn('Failed to update Firebase profile displayName:', profErr);
+          }
+        }
       } else {
         // 1. Sign In with Firebase Auth
         const userCredential = await signInWithEmailAndPassword(auth, email.trim(), password);
         firebaseUser = userCredential.user;
       }
 
-      // 2. Save / Sync user in backend database
+      // 3. Save / Sync user in backend database and activate session directly
       await login({
         email: firebaseUser.email,
         name: isRegister ? name.trim() : (firebaseUser.displayName || email.split('@')[0]),

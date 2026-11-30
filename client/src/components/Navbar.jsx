@@ -98,7 +98,7 @@ export const Navbar = () => {
             <label tabIndex={0} className="btn btn-sm btn-outline border-slate-300 hover:border-primary bg-slate-50 hover:bg-white text-slate-800 flex items-center gap-1.5 max-w-[160px] sm:max-w-xs truncate normal-case rounded-xl shadow-xs">
               <Calendar size={14} className="text-primary shrink-0" />
               <span className="truncate font-semibold text-xs sm:text-sm">
-                {currentEvent ? currentEvent.name : 'Select Event'}
+                {events.length === 0 ? 'No Assigned Events' : (currentEvent ? currentEvent.name : 'Select Event')}
               </span>
               <ChevronDown size={13} className="text-slate-400 shrink-0" />
             </label>
@@ -106,22 +106,28 @@ export const Navbar = () => {
               <li className="menu-title text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1">
                 Active Events ({events.length})
               </li>
-              {events.map((evt) => (
-                <li key={evt.id}>
-                  <button
-                    onClick={() => switchEvent(evt.id)}
-                    className={`flex items-start justify-between p-2.5 rounded-xl transition-all ${
-                      selectedEventId === evt.id ? 'bg-primary/10 text-primary font-bold' : 'hover:bg-slate-100 text-slate-700'
-                    }`}
-                  >
-                    <div className="flex flex-col text-left">
-                      <span className="text-xs sm:text-sm font-semibold">{evt.name}</span>
-                      <span className="text-[11px] text-slate-500">{evt.location}</span>
-                    </div>
-                    <HealthBadge status={evt.healthStatus} label={evt.healthStatus === 'CRITICAL' ? '🔴' : evt.healthStatus === 'ATTENTION_NEEDED' ? '🟡' : '🟢'} size="sm" />
-                  </button>
+              {events.length === 0 ? (
+                <li className="p-3 text-center text-xs text-slate-400 italic">
+                  No assigned events for your account
                 </li>
-              ))}
+              ) : (
+                events.map((evt) => (
+                  <li key={evt.id}>
+                    <button
+                      onClick={() => switchEvent(evt.id)}
+                      className={`flex items-start justify-between p-2.5 rounded-xl transition-all ${
+                        selectedEventId === evt.id ? 'bg-primary/10 text-primary font-bold' : 'hover:bg-slate-100 text-slate-700'
+                      }`}
+                    >
+                      <div className="flex flex-col text-left">
+                        <span className="text-xs sm:text-sm font-semibold">{evt.name}</span>
+                        <span className="text-[11px] text-slate-500">{evt.location}</span>
+                      </div>
+                      <HealthBadge status={evt.healthStatus} label={evt.healthStatus === 'CRITICAL' ? '🔴' : evt.healthStatus === 'ATTENTION_NEEDED' ? '🟡' : '🟢'} size="sm" />
+                    </button>
+                  </li>
+                ))
+              )}
             </ul>
           </div>
         </div>
@@ -130,7 +136,7 @@ export const Navbar = () => {
         <div className="flex items-center gap-2.5 sm:gap-4">
           
           {/* Active Event Health Indicator (Desktop) */}
-          {currentEventData?.health && (
+          {events.length > 0 && currentEventData?.health && (
             <div className="hidden lg:flex items-center gap-2 bg-slate-50/90 border border-slate-200/90 px-3.5 py-1.5 rounded-2xl shadow-xs">
               <span className="text-xs font-semibold text-slate-500">Health:</span>
               <HealthBadge 

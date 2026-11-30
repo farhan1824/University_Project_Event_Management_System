@@ -31,7 +31,15 @@ export const AuthProvider = ({ children }) => {
             }
           } catch (e) {
             console.error('[AuthSync] Error syncing Firebase user:', e);
-            setUser(null);
+            // Preserve existing session from localStorage if present instead of kicking to login
+            const cached = localStorage.getItem('eventops_user');
+            if (cached) {
+              try {
+                setUser(JSON.parse(cached));
+              } catch (parseErr) {
+                setUser(null);
+              }
+            }
           }
         } else {
           // No active Firebase session
