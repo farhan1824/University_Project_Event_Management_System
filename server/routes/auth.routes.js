@@ -168,12 +168,12 @@ router.post('/login', async (req, res) => {
           authId: uid || null,
           name: name || email.split('@')[0],
           email: normalizedEmail,
-          phone: phone || null,
+          phone: phone && phone.trim() ? phone.trim() : null,
           role: assignedRole,
           avatar: avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name || email)}`,
           status: 'ACTIVE'
         });
-        console.log(`[Auth MongoDB] Created user: ${user.name} (${user.email}) as ${user.role}`);
+        console.log(`[Auth MongoDB] Created user: ${user.name} (${user.email}) as ${user.role} (phone: ${user.phone})`);
       } catch (createErr) {
         // Handle concurrent registration race condition (E11000 duplicate key error)
         if (createErr.code === 11000) {
@@ -183,6 +183,10 @@ router.post('/login', async (req, res) => {
               ...(uid ? [{ authId: uid }] : [])
             ]
           });
+          if (user && phone && phone.trim() && (!user.phone || user.phone.trim() === '')) {
+            user.phone = phone.trim();
+            await user.save();
+          }
         } else {
           throw createErr;
         }
@@ -196,7 +200,11 @@ router.post('/login', async (req, res) => {
       }
       if (uid && !user.authId) { user.authId = uid; changed = true; }
       if (avatar && !user.avatar) { user.avatar = avatar; changed = true; }
-      if (name && user.name === user.email.split('@')[0]) { user.name = name; changed = true; }
+      if (name && (user.name === user.email.split('@')[0] || !user.name)) { user.name = name; changed = true; }
+      if (phone && phone.trim() && (!user.phone || user.phone.trim() === '')) {
+        user.phone = phone.trim();
+        changed = true;
+      }
 
       if (changed) {
         await user.save();

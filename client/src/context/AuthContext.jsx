@@ -17,17 +17,30 @@ export const AuthProvider = ({ children }) => {
       unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
         if (fbUser) {
           try {
+            // Keep phone from cached user if already present
+            const cachedUserStr = localStorage.getItem('eventops_user');
+            let cachedPhone = null;
+            if (cachedUserStr) {
+              try {
+                cachedPhone = JSON.parse(cachedUserStr)?.phone || null;
+              } catch (err) {}
+            }
+
             // Sync with backend
             const res = await authAPI.login({
               email: fbUser.email,
               name: fbUser.displayName || fbUser.email.split('@')[0],
               avatar: fbUser.photoURL,
-              phone: fbUser.phoneNumber || null,
+              phone: fbUser.phoneNumber || cachedPhone || null,
               uid: fbUser.uid
             });
             if (res.data.success) {
-              setUser(res.data.data);
-              localStorage.setItem('eventops_user', JSON.stringify(res.data.data));
+              const syncedUser = {
+                ...res.data.data,
+                phone: res.data.data.phone || cachedPhone || null
+              };
+              setUser(syncedUser);
+              localStorage.setItem('eventops_user', JSON.stringify(syncedUser));
             }
           } catch (e) {
             console.error('[AuthSync] Error syncing Firebase user:', e);
@@ -70,9 +83,13 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await authAPI.login(userData);
       if (res.data.success) {
-        setUser(res.data.data);
-        localStorage.setItem('eventops_user', JSON.stringify(res.data.data));
-        return res.data.data;
+        const loggedUser = {
+          ...res.data.data,
+          phone: res.data.data.phone || userData.phone || null
+        };
+        setUser(loggedUser);
+        localStorage.setItem('eventops_user', JSON.stringify(loggedUser));
+        return loggedUser;
       }
     } catch (err) {
       console.error('Login error:', err);
