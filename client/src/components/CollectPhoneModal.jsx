@@ -43,24 +43,24 @@ export const CollectPhoneModal = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-md shadow-modal p-6 sm:p-7 animate-in zoom-in-95 duration-200 text-left space-y-4">
+      <div className="bg-white border border-[#E6E1D8] rounded-3xl w-full max-w-md shadow-modal p-6 sm:p-7 animate-in zoom-in-95 duration-200 text-left space-y-4">
         
         {/* Header Icon */}
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100">
+          <div className="p-3 rounded-2xl bg-[#FBF0DA] text-[#8A5A00] border border-[#F5A524]/30">
             <Phone size={24} />
           </div>
           <div>
-            <span className="badge badge-primary badge-xs font-mono uppercase font-bold tracking-wider mb-1">
+            <span className="badge bg-[#141414] text-[#F7F5F1] border-none badge-xs font-mono uppercase font-bold tracking-wider mb-1">
               Required Profile Setup
             </span>
-            <h3 className="font-display font-black text-lg sm:text-xl text-slate-900">
+            <h3 className="font-display font-black text-lg sm:text-xl text-[#141414]">
               Enter Your Phone Number
             </h3>
           </div>
         </div>
 
-        <p className="text-xs text-slate-600 leading-relaxed">
+        <p className="text-xs text-[#5E5A52] leading-relaxed">
           Welcome, <strong>{user.name}</strong>! For on-ground event coordination, task alerts, and direct WhatsApp communication, please provide your active phone number.
         </p>
 
@@ -72,8 +72,8 @@ export const CollectPhoneModal = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4 pt-1">
           <div>
-            <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-700 mb-1.5 flex items-center gap-1.5">
-              <Phone size={13} className="text-primary" /> Active Mobile Number *
+            <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1.5 flex items-center gap-1.5">
+              <Phone size={13} className="text-[#8A5A00]" /> Active Mobile Number *
             </label>
             <input
               type="tel"
@@ -85,9 +85,9 @@ export const CollectPhoneModal = () => {
                 setPhone(e.target.value);
                 if (error) setError(null);
               }}
-              className="input input-bordered w-full bg-slate-50 focus:bg-white rounded-2xl font-mono text-sm border-slate-200 focus:border-indigo-600 text-slate-900"
+              className="input input-bordered w-full bg-[#F1EEE8] focus:bg-white rounded-2xl font-mono text-sm border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-[#141414] placeholder:text-[#948F84]"
             />
-            <span className="text-[11px] text-slate-400 block mt-1">
+            <span className="text-[11px] text-[#948F84] block mt-1">
               Your phone will be visible to your Team Leader & Organizer for direct coordination.
             </span>
           </div>
@@ -95,7 +95,7 @@ export const CollectPhoneModal = () => {
           <button
             type="submit"
             disabled={submitting || !phone.trim()}
-            className="btn bg-indigo-600 hover:bg-indigo-700 text-white w-full rounded-2xl font-bold gap-2 shadow-md shadow-indigo-600/20 border-none touch-active"
+            className="btn bg-[#141414] hover:bg-[#26241f] text-[#F7F5F1] disabled:bg-[#E6E1D8] disabled:text-[#948F84] w-full rounded-full font-semibold gap-2 shadow-sm border-none touch-active"
           >
             {submitting ? (
               <span className="loading loading-spinner loading-xs"></span>

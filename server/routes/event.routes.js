@@ -9,12 +9,14 @@ const User = require('../models/User');
 const ActivityLog = require('../models/ActivityLog');
 const { authMiddleware, requireRole } = require('../middleware/auth');
 
-// Calculate operational health and stats for an event from MongoDB
-async function calculateEventHealth(eventId) {
-  const allTasks = await Task.find({ eventId }).populate('assignedTo', 'name phone avatar').lean();
-  const allIssues = await Issue.find({ eventId }).lean();
-  const departments = await Department.find({ eventId }).populate('leaderId', 'name phone email avatar').lean();
-  const allMemberships = await TeamMembership.find({ eventId }).lean();
+// Calculate operational health, stats, and populated departments for an event
+async function computeEventDetails(eventId) {
+  const [allTasks, allIssues, departments, allMemberships] = await Promise.all([
+    Task.find({ eventId }).populate('assignedTo', 'name phone avatar').lean(),
+    Issue.find({ eventId }).lean(),
+    Department.find({ eventId }).populate('leaderId', 'name phone email avatar').lean(),
+    TeamMembership.find({ eventId }).lean()
+  ]);
   const now = new Date();
 
   // Overdue detection
@@ -111,41 +113,41 @@ async function calculateEventHealth(eventId) {
     });
 
   return {
-    healthStatus,
-    healthLabel,
-    healthMessage,
-    overallProgress,
-    stats: {
-      total: totalTasks,
-      completed: completedTasks,
-      inProgress: inProgressTasks,
-      notStarted: notStartedTasks,
-      overdue: overdueTasks,
-      blocked: blockedTasks,
-      openIssues: openIssues.length,
-      escalatedIssues: criticalIssues.length
+    health: {
+      healthStatus,
+      healthLabel,
+      healthMessage,
+      overallProgress,
+      stats: {
+        total: totalTasks,
+        completed: completedTasks,
+        inProgress: inProgressTasks,
+        notStarted: notStartedTasks,
+        overdue: overdueTasks,
+        blocked: blockedTasks,
+        openIssues: openIssues.length,
+        escalatedIssues: criticalIssues.length
+      },
+      departmentStats,
+      criticalIssues,
+      upcomingDeadlines
     },
-    departmentStats,
-    criticalIssues,
-    upcomingDeadlines
+    departments: departments.map(d => ({ ...d, id: d._id.toString() }))
   };
 }
 
-// Get all events (Filtered by creator or collaboration for EVENT_CREATOR)
+// Get all events (Filtered by creator for EVENT_CREATOR)
 router.get('/', authMiddleware, async (req, res) => {
   try {
     let eventFilter = {};
     if (req.user.role === 'EVENT_CREATOR') {
-      eventFilter = {
-        $or: [
-          { createdBy: req.user._id },
-          { collaborators: req.user._id }
-        ]
-      };
+      eventFilter = { createdBy: req.user._id };
     } else if (req.user.role === 'TEAM_LEADER' || req.user.role === 'WORKER') {
-      const leadingDepts = await Department.find({ leaderId: req.user._id }).select('eventId').lean();
-      const memberships = await TeamMembership.find({ userId: req.user._id }).select('eventId').lean();
-      const assignedTasks = await Task.find({ assignedTo: req.user._id }).select('eventId').lean();
+      const [leadingDepts, memberships, assignedTasks] = await Promise.all([
+        Department.find({ leaderId: req.user._id }).select('eventId').lean(),
+        TeamMembership.find({ userId: req.user._id }).select('eventId').lean(),
+        Task.find({ assignedTo: req.user._id }).select('eventId').lean()
+      ]);
       const eventIds = [
         ...leadingDepts.map(d => d.eventId),
         ...memberships.map(m => m.eventId),
@@ -158,16 +160,17 @@ router.get('/', authMiddleware, async (req, res) => {
 
     const events = await Event.find(eventFilter).sort({ createdAt: -1 }).lean();
     const enrichedEvents = await Promise.all(events.map(async evt => {
-      const health = await calculateEventHealth(evt._id);
+      const { health, departments } = await computeEventDetails(evt._id);
       return {
         ...evt,
         id: evt._id.toString(),
         isOwner: evt.createdBy.toString() === req.user._id.toString(),
-        isCollaborator: evt.collaborators && evt.collaborators.some(c => c.toString() === req.user._id.toString()),
         healthStatus: health.healthStatus,
         healthLabel: health.healthLabel,
         overallProgress: health.overallProgress,
-        stats: health.stats
+        stats: health.stats,
+        health,
+        departments
       };
     }));
     res.json({ success: true, data: enrichedEvents });
@@ -187,30 +190,30 @@ router.get('/:id', authMiddleware, async (req, res) => {
 
     // Role check: If WORKER or TEAM_LEADER, verify they are assigned to this event
     if (req.user.role === 'WORKER' || req.user.role === 'TEAM_LEADER') {
-      const leadingDepts = await Department.find({ eventId: event._id, leaderId: req.user._id }).select('_id').lean();
-      const memberships = await TeamMembership.find({ eventId: event._id, userId: req.user._id }).select('_id').lean();
-      const assignedTasks = await Task.find({ eventId: event._id, assignedTo: req.user._id }).select('_id').lean();
+      const [leadingDepts, memberships, assignedTasks] = await Promise.all([
+        Department.find({ eventId: event._id, leaderId: req.user._id }).select('_id').lean(),
+        TeamMembership.find({ eventId: event._id, userId: req.user._id }).select('_id').lean(),
+        Task.find({ eventId: event._id, assignedTo: req.user._id }).select('_id').lean()
+      ]);
 
       if (leadingDepts.length === 0 && memberships.length === 0 && assignedTasks.length === 0) {
         return res.status(403).json({ success: false, message: 'Access denied: You are not assigned to this event' });
       }
     } else if (req.user.role === 'EVENT_CREATOR') {
       const isOwner = event.createdBy.toString() === req.user._id.toString();
-      const isCollaborator = event.collaborators && event.collaborators.some(c => c.toString() === req.user._id.toString());
-      if (!isOwner && !isCollaborator) {
+      if (!isOwner) {
         return res.status(403).json({ success: false, message: 'Access denied: You do not have access to this event' });
       }
     }
 
-    const healthData = await calculateEventHealth(event._id);
-    const departments = await Department.find({ eventId: event._id }).populate('leaderId', 'name email phone avatar').lean();
+    const { health, departments } = await computeEventDetails(event._id);
 
     res.json({
       success: true,
       data: {
         event: { ...event, id: event._id.toString() },
-        health: healthData,
-        departments: departments.map(d => ({ ...d, id: d._id.toString() }))
+        health,
+        departments
       }
     });
   } catch (err) {
@@ -257,15 +260,14 @@ router.post('/', authMiddleware, requireRole('EVENT_CREATOR'), async (req, res) 
   }
 });
 
-// Update event (Owner or Collaborator)
+// Update event (Owner only)
 router.put('/:id', authMiddleware, requireRole('EVENT_CREATOR'), async (req, res) => {
   try {
     const event = await Event.findById(req.params.id);
     if (!event) return res.status(404).json({ success: false, message: 'Event not found' });
 
     const isOwner = event.createdBy.toString() === req.user._id.toString();
-    const isCollab = event.collaborators && event.collaborators.some(c => c.toString() === req.user._id.toString());
-    if (!isOwner && !isCollab) {
+    if (!isOwner) {
       return res.status(403).json({ success: false, message: 'Unauthorized to update this event' });
     }
 

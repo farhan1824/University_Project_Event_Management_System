@@ -40,7 +40,7 @@ export default {
           "neutral-content": "#FDFCF8",
           "base-100": "#FDFCF8",
           "base-200": "#FDFCF8",
-          "base-300": "#101010",
+          "base-300": "#E3DBCC",
           "base-content": "#101010",
           "info": "#101010",
           "info-content": "#FDFCF8",

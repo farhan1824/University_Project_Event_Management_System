@@ -122,20 +122,20 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-lg shadow-modal p-5 sm:p-6 animate-in zoom-in-95 duration-150 text-left max-h-[92vh] overflow-y-auto">
+      <div className="bg-white border border-[#E6E1D8] rounded-3xl w-full max-w-lg shadow-modal p-5 sm:p-6 animate-in zoom-in-95 duration-150 text-left max-h-[92vh] overflow-y-auto">
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-3.5 border-b border-[#E6E1D8]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2.5 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100">
+            <div className="p-2.5 rounded-2xl bg-[#FBF0DA] text-[#8A5A00] border border-[#F5A524]/30">
               <PlusCircle size={22} />
             </div>
             <div>
-              <h3 className="font-display font-bold text-base sm:text-lg text-slate-900">Create Operational Task</h3>
-              <p className="text-xs text-slate-500">Assign work to department workers with a strict deadline</p>
+              <h3 className="font-display font-bold text-base sm:text-lg text-[#141414]">Create Operational Task</h3>
+              <p className="text-xs text-[#5E5A52]">Assign work to department workers with a strict deadline</p>
             </div>
           </div>
-          <button onClick={onClose} className="btn btn-ghost btn-circle btn-sm text-slate-400 hover:text-slate-800">
+          <button onClick={onClose} className="btn btn-ghost btn-circle btn-sm text-[#948F84] hover:text-[#141414] hover:bg-[#F1EEE8]">
             <X size={18} />
           </button>
         </div>
@@ -144,8 +144,8 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
 
           {/* Department Selection */}
           <div>
-            <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">
-              <Layers size={13} className="text-primary" /> Target Department *
+            <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 flex items-center gap-1">
+              <Layers size={13} className="text-[#8A5A00]" /> Target Department *
             </label>
             <select
               required
@@ -154,7 +154,7 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
                 setDepartmentId(e.target.value);
                 setAssignedTo('');
               }}
-              className="select select-bordered select-sm sm:select-md w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 focus:border-indigo-600 text-slate-900"
+              className="select select-bordered select-sm sm:select-md w-full bg-[#F1EEE8] focus:bg-white rounded-xl border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-[#141414]"
             >
               <option value="" disabled>Select Department</option>
               {accessibleDepartments.map((d) => (
@@ -162,7 +162,7 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
               ))}
             </select>
             {user?.role === 'TEAM_LEADER' && accessibleDepartments.length === 0 && (
-              <p className="text-[11px] text-amber-600 mt-1">
+              <p className="text-[11px] text-[#8A5A00] mt-1">
                 You are not currently assigned as leader to any department in this event.
               </p>
             )}
@@ -170,7 +170,7 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
 
           {/* Task Title */}
           <div>
-            <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 block">
+            <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 block">
               Task Title *
             </label>
             <input
@@ -179,13 +179,13 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
               placeholder="e.g. Set up VIP lounge seating & sound check"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="input input-bordered input-sm sm:input-md w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 focus:border-indigo-600 text-xs sm:text-sm text-slate-900"
+              className="input input-bordered input-sm sm:input-md w-full bg-[#F1EEE8] focus:bg-white rounded-xl border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-xs sm:text-sm text-[#141414] placeholder:text-[#948F84]"
             />
           </div>
 
           {/* Description */}
           <div>
-            <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 block">
+            <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 block">
               Instructions & Checkpoints
             </label>
             <textarea
@@ -193,19 +193,19 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
               placeholder="Provide exact checklist instructions for the worker..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="textarea textarea-bordered w-full bg-slate-50 focus:bg-white rounded-xl text-xs border-slate-200 focus:border-indigo-600 text-slate-900"
+              className="textarea textarea-bordered w-full bg-[#F1EEE8] focus:bg-white rounded-xl text-xs border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-[#141414] placeholder:text-[#948F84]"
             ></textarea>
           </div>
 
           {/* Assign Worker */}
           <div>
-            <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">
-              <User size={13} className="text-primary" /> Assign Ground Worker
+            <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 flex items-center gap-1">
+              <User size={13} className="text-[#8A5A00]" /> Assign Ground Worker
             </label>
             <select
               value={assignedTo}
               onChange={(e) => setAssignedTo(e.target.value)}
-              className="select select-bordered select-sm sm:select-md w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 focus:border-indigo-600 text-slate-900 text-xs sm:text-sm"
+              className="select select-bordered select-sm sm:select-md w-full bg-[#F1EEE8] focus:bg-white rounded-xl border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-[#141414] text-xs sm:text-sm"
             >
               <option value="">-- Unassigned (Delegate later) --</option>
               {availableWorkers.map((w) => (
@@ -219,13 +219,13 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
           {/* Priority & Deadline Grid */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">
-                <Flag size={13} className="text-primary" /> Priority
+              <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 flex items-center gap-1">
+                <Flag size={13} className="text-[#8A5A00]" /> Priority
               </label>
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="select select-bordered select-sm w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 text-slate-900"
+                className="select select-bordered select-sm w-full bg-[#F1EEE8] focus:bg-white rounded-xl border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-[#141414]"
               >
                 <option value="CRITICAL">🔴 Critical</option>
                 <option value="HIGH">🟡 High</option>
@@ -235,13 +235,13 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
             </div>
 
             <div>
-              <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">
-                <Clock size={13} className="text-primary" /> Target Deadline
+              <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 flex items-center gap-1">
+                <Clock size={13} className="text-[#8A5A00]" /> Target Deadline
               </label>
               <select
                 value={deadlineHours}
                 onChange={(e) => setDeadlineHours(e.target.value)}
-                className="select select-bordered select-sm w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 text-slate-900"
+                className="select select-bordered select-sm w-full bg-[#F1EEE8] focus:bg-white rounded-xl border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-[#141414]"
               >
                 <option value="1">1 Hour</option>
                 <option value="2">2 Hours</option>
@@ -254,14 +254,14 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
           </div>
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 pb-safe">
-            <button type="button" onClick={onClose} className="btn btn-sm btn-ghost text-slate-500">
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E6E1D8] pb-safe">
+            <button type="button" onClick={onClose} className="btn btn-sm btn-ghost text-[#5E5A52] hover:text-[#141414] hover:bg-[#F1EEE8] rounded-full">
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting || !title.trim() || !departmentId}
-              className="btn btn-sm bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-600/20 px-4 border-none touch-active"
+              className="btn btn-sm bg-[#F5A524] hover:bg-[#ffb83d] text-[#1a1200] disabled:bg-[#E6E1D8] disabled:text-[#948F84] font-semibold rounded-full shadow-sm px-5 border-none touch-active"
             >
               {submitting ? (
                 <span className="loading loading-spinner loading-xs"></span>

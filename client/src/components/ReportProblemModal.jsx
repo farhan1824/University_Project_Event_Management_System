@@ -100,15 +100,15 @@ export const ReportProblemModal = ({ isOpen, onClose, task, departmentId, onSucc
                   }}
                   className={`p-3 rounded-2xl text-left border transition-all touch-active ${
                     category === cat.id
-                      ? 'border-indigo-600 bg-indigo-50/70 shadow-xs'
-                      : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100 hover:border-slate-300'
+                      ? 'border-[#141414] bg-[#FBF0DA]/60 shadow-xs'
+                      : 'border-[#E6E1D8] bg-[#F1EEE8] hover:bg-[#EAE4D9]'
                   }`}
                 >
-                  <div className="font-bold text-xs text-slate-900 flex items-center justify-between">
+                  <div className="font-bold text-xs text-[#141414] flex items-center justify-between">
                     <span>{cat.label}</span>
-                    {category === cat.id && <Check size={14} className="text-indigo-600 font-black" />}
+                    {category === cat.id && <Check size={14} className="text-[#141414] font-black" />}
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">{cat.desc}</div>
+                  <div className="text-[11px] text-[#5E5A52] mt-0.5 leading-snug">{cat.desc}</div>
                 </button>
               ))}
             </div>
@@ -116,7 +116,7 @@ export const ReportProblemModal = ({ isOpen, onClose, task, departmentId, onSucc
 
           {/* Step 2: Problem Headline */}
           <div>
-            <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 block">
+            <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 block">
               2. Problem Headline *
             </label>
             <input
@@ -125,13 +125,13 @@ export const ReportProblemModal = ({ isOpen, onClose, task, departmentId, onSucc
               placeholder="e.g. Stage left speaker cable shorted, power tripping"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="input input-bordered input-sm sm:input-md w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 focus:border-indigo-600 text-xs sm:text-sm text-slate-900"
+              className="input input-bordered input-sm sm:input-md w-full bg-[#F1EEE8] focus:bg-white rounded-xl border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-xs sm:text-sm text-[#141414]"
             />
           </div>
 
           {/* Step 3: Details */}
           <div>
-            <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 block">
+            <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 block">
               3. Details & Immediate Need
             </label>
             <textarea
@@ -139,7 +139,7 @@ export const ReportProblemModal = ({ isOpen, onClose, task, departmentId, onSucc
               placeholder="Describe what happened and what equipment or help you need..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="textarea textarea-bordered w-full bg-slate-50 focus:bg-white rounded-xl text-xs border-slate-200 focus:border-indigo-600 text-slate-900"
+              className="textarea textarea-bordered w-full bg-[#F1EEE8] focus:bg-white rounded-xl text-xs border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-[#141414]"
             ></textarea>
           </div>
 

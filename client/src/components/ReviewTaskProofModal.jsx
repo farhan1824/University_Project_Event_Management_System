@@ -162,7 +162,7 @@ export const ReviewTaskProofModal = ({ isOpen, onClose, task, onSuccess }) => {
           {task.proofNotes && (
             <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-xs space-y-1">
               <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                <FileText size={14} className="text-indigo-600" /> Worker Notes:
+                <FileText size={14} className="text-[#8A5A00]" /> Worker Notes:
               </div>
               <p className="text-slate-600 italic pl-5 leading-relaxed">
                 "{task.proofNotes}"

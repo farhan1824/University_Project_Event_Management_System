@@ -150,7 +150,7 @@ export const MobileBottomNav = ({ activeTab, onSelectTab, onQuickAction }) => {
               <ShieldAlert size={20} className={criticalIssuesCount > 0 ? 'text-rose-500 animate-pulse' : ''} />
               <span className="text-[10px]">Escalations</span>
               {criticalIssuesCount > 0 && (
-                <span className="absolute top-0 right-1.5 badge badge-xs badge-error text-white font-bold px-1 text-[9px]">
+                <span className="absolute top-0 right-1.5 badge badge-xs min-h-0 h-4 badge-error text-white font-bold px-1 py-0 text-[9px]">
                   {criticalIssuesCount}
                 </span>
               )}

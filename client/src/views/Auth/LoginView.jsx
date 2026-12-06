@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import api from '../../services/api';
 import { 
   auth, 
   googleProvider, 
@@ -20,6 +21,11 @@ export const LoginView = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
+
+  // Warm up backend server while user is on the login screen
+  useEffect(() => {
+    api.get('/health').catch(() => {});
+  }, []);
 
   // Friendly translation of Firebase Auth Error Codes
   const getFirebaseErrorMessage = (err) => {

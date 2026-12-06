@@ -172,13 +172,13 @@ export const TeamLeaderDashboard = () => {
           <div className="flex items-center gap-2 flex-wrap pt-2 md:pt-0">
             <button
               onClick={() => setIsTaskModalOpen(true)}
-              className="btn btn-sm bg-[#FDFCF8] text-[#101010] hover:bg-[#FDFCF8]/90 rounded-xl font-bold gap-1.5 shadow-md border border-[#FDFCF8] touch-active"
+              className="btn btn-sm bg-[#F5A524] text-[#1a1200] hover:bg-[#ffb83d] rounded-full font-semibold gap-1.5 shadow-md border-none px-4 touch-active"
             >
               <Plus size={16} /> Create Task
             </button>
             <button
               onClick={() => setIsWorkerModalOpen(true)}
-              className="btn btn-sm bg-indigo-500/40 hover:bg-indigo-500/60 text-white border border-white/20 rounded-xl font-bold gap-1.5 shadow-sm touch-active"
+              className="btn btn-sm bg-transparent hover:bg-[#26241f] text-[#F7F5F1] border border-[#2C2A26] hover:border-[#44413a] rounded-full font-medium gap-1.5 px-4 touch-active"
             >
               <UserPlus size={16} /> Add Worker
             </button>
@@ -188,21 +188,21 @@ export const TeamLeaderDashboard = () => {
         {/* Multi-Department Navigation Tabs */}
         <div className="mt-6 flex items-center gap-2 overflow-x-auto pb-1 relative z-10">
           {myDepartments.length === 0 ? (
-            <p className="text-xs text-indigo-200 italic">No departments assigned to you in this event.</p>
+            <p className="text-xs text-[#A8A296] italic">No departments assigned to you in this event.</p>
           ) : (
             myDepartments.map((dept) => (
               <button
                 key={dept.id}
                 onClick={() => setSelectedDeptId(dept.id)}
-                className={`btn btn-sm rounded-2xl font-bold transition-all gap-2 border-none touch-active ${
+                className={`btn btn-sm rounded-full font-bold transition-all gap-2 border-none touch-active ${
                   selectedDeptId === dept.id
-                    ? 'bg-white text-indigo-900 shadow-md shadow-black/20'
-                    : 'bg-white/10 hover:bg-white/20 text-white border border-white/10'
+                    ? 'bg-[#F7F5F1] text-[#141414] shadow-md shadow-black/20'
+                    : 'bg-white/10 hover:bg-white/20 text-[#F7F5F1] border border-white/10'
                 }`}
               >
-                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: dept.colorCode || '#4f46e5' }}></span>
+                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: dept.colorCode || '#F5A524' }}></span>
                 <span>{dept.name}</span>
-                <span className="badge badge-xs bg-black/20 text-white border-none font-bold">{dept.progress}%</span>
+                <span className="badge badge-xs bg-black/20 text-current border-none font-bold">{dept.progress}%</span>
               </button>
             ))
           )}
@@ -216,17 +216,17 @@ export const TeamLeaderDashboard = () => {
           <div className="lg:col-span-2 space-y-6">
             
             {/* Problem Triage Hub */}
-            <div className="card-premium p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+            <div className="bg-white border border-[#E6E1D8] rounded-[20px] p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between pb-3.5 border-b border-[#E6E1D8]">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100">
+                  <div className="p-2 rounded-2xl bg-[#FBF0DA] text-[#8A5A00] border border-[#F5A524]/30">
                     <AlertTriangle size={20} />
                   </div>
                   <div>
-                    <h2 className="font-display font-bold text-base sm:text-lg text-slate-900">
+                    <h2 className="font-display font-bold text-base sm:text-lg text-[#141414]">
                       Problem Triage Hub ({openIssuesCount})
                     </h2>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#5E5A52]">
                       Solve issues locally or escalate critical bottlenecks to Event Creator
                     </p>
                   </div>
@@ -235,7 +235,7 @@ export const TeamLeaderDashboard = () => {
 
               <div className="space-y-3">
                 {issues.length === 0 ? (
-                  <div className="text-center py-8 text-xs text-slate-400 bg-slate-50/50 rounded-2xl border border-dashed border-slate-200">
+                  <div className="text-center py-8 text-xs text-[#948F84] bg-[#F1EEE8] rounded-2xl border border-dashed border-[#E6E1D8]">
                     No open problems reported in {selectedDept.name}. Everything running smoothly!
                   </div>
                 ) : (
@@ -248,33 +248,33 @@ export const TeamLeaderDashboard = () => {
                         key={iss.id}
                         className={`p-4 rounded-2xl border transition-all ${
                           isResolved 
-                            ? 'bg-slate-50 border-slate-200 opacity-70' 
+                            ? 'bg-[#F1EEE8] border-[#E6E1D8] opacity-80' 
                             : isEscalated 
-                              ? 'bg-rose-50/60 border-rose-200 glow-critical' 
-                              : 'bg-amber-50/50 border-amber-200/80 shadow-xs'
+                              ? 'bg-[#8F2D20]/5 border-[#8F2D20]/30' 
+                              : 'bg-[#FBF0DA]/40 border-[#F5A524]/30'
                         }`}
                       >
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className={`badge badge-sm font-bold shadow-xs ${
-                                isResolved ? 'badge-success text-white' : isEscalated ? 'badge-error text-white' : 'badge-warning text-slate-900 font-bold'
+                              <span className={`badge badge-sm font-bold shadow-xs border-none ${
+                                isResolved ? 'bg-[#2F8F5B] text-white' : isEscalated ? 'bg-[#8F2D20] text-white' : 'bg-[#141414] text-[#F7F5F1] font-bold'
                               }`}>
                                 {iss.status}
                               </span>
-                              <span className="badge badge-sm bg-white text-slate-700 border border-slate-200 font-semibold">{iss.category}</span>
-                              <span className="text-xs font-mono text-slate-500">
-                                Priority: <strong className={iss.priority === 'CRITICAL' ? 'text-rose-600 font-bold' : 'text-amber-600 font-bold'}>{iss.priority}</strong>
+                              <span className="badge badge-sm bg-white text-[#141414] border border-[#E6E1D8] font-semibold">{iss.category}</span>
+                              <span className="text-xs font-mono text-[#5E5A52]">
+                                Priority: <strong className={iss.priority === 'CRITICAL' ? 'text-[#8F2D20] font-bold' : 'text-[#8A5A00] font-bold'}>{iss.priority}</strong>
                               </span>
                             </div>
-                            <h3 className="font-bold text-sm text-slate-900 mt-1">{iss.title}</h3>
-                            <p className="text-xs text-slate-600 leading-relaxed">{iss.description}</p>
+                            <h3 className="font-bold text-sm text-[#141414] mt-1">{iss.title}</h3>
+                            <p className="text-xs text-[#5E5A52] leading-relaxed">{iss.description}</p>
                           </div>
 
                           <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
                             <button
                               onClick={() => openIssueChat(iss.id)}
-                              className="btn btn-xs bg-indigo-600 hover:bg-indigo-700 text-white gap-1 font-bold rounded-xl border-none shadow-xs"
+                              className="btn btn-xs bg-[#141414] hover:bg-[#26241f] text-[#F7F5F1] gap-1 font-semibold rounded-full px-3 border-none shadow-xs"
                             >
                               <MessageSquare size={13} /> Chat
                             </button>
@@ -282,7 +282,7 @@ export const TeamLeaderDashboard = () => {
                             {!isResolved && !isEscalated && (
                               <button
                                 onClick={() => handleEscalate(iss.id)}
-                                className="btn btn-xs bg-rose-600 hover:bg-rose-700 text-white font-bold gap-1 rounded-xl border-none shadow-xs"
+                                className="btn btn-xs bg-[#8F2D20] hover:bg-[#8F2D20]/90 text-white font-semibold gap-1 rounded-full px-3 border-none shadow-xs"
                               >
                                 <ShieldAlert size={13} /> Escalate
                               </button>
@@ -291,7 +291,7 @@ export const TeamLeaderDashboard = () => {
                             {!isResolved && (
                               <button
                                 onClick={() => handleResolve(iss.id)}
-                                className="btn btn-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-1 rounded-xl border-none shadow-xs"
+                                className="btn btn-xs bg-[#2F8F5B] hover:bg-[#2F8F5B]/90 text-white font-semibold gap-1 rounded-full px-3 border-none shadow-xs"
                               >
                                 <CheckCircle2 size={13} /> Resolve
                               </button>
@@ -306,28 +306,28 @@ export const TeamLeaderDashboard = () => {
             </div>
 
             {/* Department Tasks Board */}
-            <div className="card-premium p-5 sm:p-6 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3.5 border-b border-slate-100">
+            <div className="bg-white border border-[#E6E1D8] rounded-[20px] p-5 sm:p-6 space-y-4">
+              <div className="flex flex-col gap-3 pb-3.5 border-b border-[#E6E1D8]">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100">
+                  <div className="p-2 rounded-2xl bg-[#FBF0DA] text-[#8A5A00] border border-[#F5A524]/30">
                     <Layers size={20} />
                   </div>
                   <div>
-                    <h2 className="font-display font-bold text-base sm:text-lg text-slate-900">
+                    <h2 className="font-display font-bold text-base sm:text-lg text-[#141414]">
                       Department Tasks ({filteredTasks.length})
                     </h2>
-                    <p className="text-xs text-slate-500">Assigned work & proof reviews in {selectedDept.name}</p>
+                    <p className="text-xs text-[#5E5A52]">Assigned work & proof reviews in {selectedDept.name}</p>
                   </div>
                 </div>
 
                 {/* Filter Tabs */}
-                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs overflow-x-auto">
+                <div className="flex flex-wrap items-center gap-1 bg-[#F1EEE8] p-1 rounded-xl border border-[#E6E1D8] text-xs">
                   {['ALL', 'PENDING_APPROVAL', 'IN_PROGRESS', 'BLOCKED', 'OVERDUE', 'COMPLETED'].map((f) => (
                     <button
                       key={f}
                       onClick={() => setTaskFilter(f)}
-                      className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
-                        taskFilter === f ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                      className={`px-2.5 py-1 rounded-lg font-bold transition-all whitespace-nowrap ${
+                        taskFilter === f ? 'bg-white text-[#141414] shadow-xs' : 'text-[#5E5A52] hover:text-[#141414]'
                       }`}
                     >
                       {f === 'PENDING_APPROVAL' ? `PROOF SUBMITTED (${pendingApprovalCount})` : f.replace('_', ' ')}
@@ -338,7 +338,7 @@ export const TeamLeaderDashboard = () => {
 
               <div className="space-y-3">
                 {filteredTasks.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-10 text-center">No tasks matching selected filter.</p>
+                  <p className="text-xs text-[#948F84] py-10 text-center">No tasks matching selected filter.</p>
                 ) : (
                   filteredTasks.map((t) => {
                     const isAssigned = !!(t.assignee?.name || t.assignedTo?.name || (t.assignedTo && typeof t.assignedTo === 'object'));
@@ -348,40 +348,40 @@ export const TeamLeaderDashboard = () => {
                     return (
                       <div
                         key={t.id}
-                        className={`p-4 rounded-2xl border transition-all space-y-3 shadow-xs ${
+                        className={`p-4 rounded-2xl border transition-all space-y-3 ${
                           isPendingApproval 
-                            ? 'bg-amber-50/40 border-amber-300 glow-warning' 
-                            : 'bg-white border-slate-200 hover:border-slate-300'
+                            ? 'bg-[#FBF0DA]/40 border-[#F5A524]/40' 
+                            : 'bg-white border-[#E6E1D8] hover:border-[#141414]/25'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className={`inline-flex items-center justify-center font-extrabold tracking-wide text-[10px] sm:text-[11px] px-2.5 py-1 rounded-full shadow-xs leading-none uppercase ${
+                              <span className={`inline-flex items-center justify-center font-bold tracking-wide text-[10px] sm:text-[11px] px-2.5 py-1 rounded-full leading-none uppercase ${
                                 isPendingApproval 
-                                  ? 'bg-amber-100 text-amber-900 border border-amber-300' 
+                                  ? 'bg-[#FBF0DA] text-[#8A5A00] border border-[#F5A524]/40' 
                                   : t.status === 'COMPLETED' 
-                                    ? 'bg-emerald-600 text-white' 
+                                    ? 'bg-[#2F8F5B] text-white' 
                                     : t.status === 'BLOCKED' 
-                                      ? 'bg-rose-600 text-white' 
+                                      ? 'bg-[#8F2D20] text-white' 
                                       : t.status === 'OVERDUE' 
-                                        ? 'bg-amber-400 text-slate-950 font-black' 
-                                        : 'bg-indigo-600 text-white'
+                                        ? 'bg-[#FBF0DA] text-[#8A5A00]' 
+                                        : 'bg-[#141414] text-[#F7F5F1]'
                               }`}>
                                 {isPendingApproval ? '🟡 PROOF SUBMITTED' : t.status.replace('_', ' ')}
                               </span>
-                              <span className="inline-flex items-center justify-center text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 leading-none">
+                              <span className="inline-flex items-center justify-center text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#F1EEE8] text-[#5E5A52] border border-[#E6E1D8] leading-none">
                                 {t.priority}
                               </span>
                             </div>
-                            <h4 className="font-bold text-sm text-slate-900 mt-1">{t.title}</h4>
+                            <h4 className="font-bold text-sm text-[#141414] mt-1">{t.title}</h4>
                             {t.description && (
-                              <p className="text-xs text-slate-600 leading-relaxed">{t.description}</p>
+                              <p className="text-xs text-[#5E5A52] leading-relaxed">{t.description}</p>
                             )}
                           </div>
 
                           <div className="text-right shrink-0">
-                            <span className="text-xs font-mono text-amber-600 font-bold flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-100">
+                            <span className="text-xs font-mono text-[#8A5A00] font-bold flex items-center gap-1 bg-[#FBF0DA] px-2.5 py-1 rounded-full">
                               <Clock size={12} />
                               {new Date(t.deadline).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </span>
@@ -389,25 +389,25 @@ export const TeamLeaderDashboard = () => {
                         </div>
 
                         {/* Interactive Assignee Action, Proof Review & Live Progress */}
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2.5 border-t border-[#E6E1D8]">
                           
                           {/* 1-Click Interactive Assignee Button & Review Proof Button */}
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-xs text-slate-500 font-medium">Assignee:</span>
+                            <span className="text-xs text-[#5E5A52] font-medium">Assignee:</span>
                             {isAssigned && assigneeName !== 'Unassigned' ? (
                               <button
                                 onClick={() => setTaskToAssign(t)}
-                                className="btn btn-xs bg-slate-50 hover:bg-slate-100 border border-slate-200 gap-1.5 rounded-xl font-bold normal-case text-xs text-slate-800 shadow-xs"
+                                className="btn btn-xs bg-[#F1EEE8] hover:bg-[#EAE4D9] border border-[#E6E1D8] gap-1.5 rounded-full font-bold normal-case text-xs text-[#141414] px-3"
                                 title="Click to change or reassign worker"
                               >
-                                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span className="w-2 h-2 rounded-full bg-[#2F8F5B]"></span>
                                 <span>{assigneeName}</span>
-                                <span className="text-[10px] text-indigo-600 underline ml-1 font-semibold">Change</span>
+                                <span className="text-[10px] text-[#8A5A00] underline ml-1 font-semibold">Change</span>
                               </button>
                             ) : (
                               <button
                                 onClick={() => setTaskToAssign(t)}
-                                className="btn btn-xs bg-amber-50 border border-amber-300 text-amber-800 hover:bg-amber-100 gap-1.5 rounded-xl font-bold normal-case text-xs animate-pulse shadow-xs"
+                                className="btn btn-xs bg-[#FBF0DA] border border-[#F5A524]/40 text-[#8A5A00] hover:bg-[#F5A524] hover:text-[#1a1200] gap-1.5 rounded-full font-bold normal-case text-xs px-3"
                                 title="Click to assign a worker from your department"
                               >
                                 <UserCheck size={12} />
@@ -419,7 +419,7 @@ export const TeamLeaderDashboard = () => {
                             {isPendingApproval && (
                               <button
                                 onClick={() => setSelectedTaskForReview(t)}
-                                className="btn btn-xs bg-amber-500 hover:bg-amber-600 text-slate-950 font-black gap-1 rounded-xl shadow-md animate-pulse border-none"
+                                className="btn btn-xs bg-[#F5A524] hover:bg-[#ffb83d] text-[#1a1200] font-bold gap-1 rounded-full px-3 shadow-sm border-none"
                               >
                                 <Camera size={13} /> Review Proof & Approve
                               </button>
@@ -428,7 +428,7 @@ export const TeamLeaderDashboard = () => {
                             {t.status === 'COMPLETED' && t.proofImage && (
                               <button
                                 onClick={() => setSelectedTaskForReview(t)}
-                                className="btn btn-xs btn-ghost text-indigo-600 text-[11px] underline font-bold"
+                                className="btn btn-xs btn-ghost text-[#8A5A00] text-[11px] underline font-bold"
                               >
                                 View Proof
                               </button>
@@ -437,8 +437,8 @@ export const TeamLeaderDashboard = () => {
 
                           {/* Progress bar */}
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-indigo-600 font-mono">{t.progress}%</span>
-                            <progress className="progress progress-primary w-24 h-2 bg-slate-100" value={t.progress} max="100"></progress>
+                            <span className="text-xs font-bold text-[#141414] font-mono">{t.progress}%</span>
+                            <progress className="progress progress-neutral w-24 h-2 bg-[#F1EEE8]" value={t.progress} max="100"></progress>
                           </div>
                         </div>
                       </div>
@@ -452,17 +452,17 @@ export const TeamLeaderDashboard = () => {
 
           {/* Right 1 Col: Department Team Roster */}
           <div className="space-y-6">
-            <div className="card-premium p-5 space-y-4">
-              <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+            <div className="bg-white border border-[#E6E1D8] rounded-[20px] p-5 space-y-4">
+              <div className="flex items-center justify-between pb-3.5 border-b border-[#E6E1D8]">
                 <div className="flex items-center gap-2">
-                  <Users size={18} className="text-indigo-600" />
-                  <h3 className="font-display font-bold text-base text-slate-900">
+                  <Users size={18} className="text-[#8A5A00]" />
+                  <h3 className="font-display font-bold text-base text-[#141414]">
                     Team Members ({deptDetails?.members?.length || 0})
                   </h3>
                 </div>
                 <button
                   onClick={() => setIsWorkerModalOpen(true)}
-                  className="btn btn-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl font-bold gap-1 shadow-xs"
+                  className="btn btn-xs bg-[#F1EEE8] hover:bg-[#141414] text-[#141414] hover:text-[#F7F5F1] border border-[#E6E1D8] rounded-full font-semibold px-3 gap-1"
                   title="Search & Add Worker"
                 >
                   <UserPlus size={13} /> Add
@@ -471,27 +471,27 @@ export const TeamLeaderDashboard = () => {
 
               <div className="space-y-2">
                 {!deptDetails?.members || deptDetails.members.length === 0 ? (
-                  <div className="text-center py-8 space-y-2 bg-slate-50/50 rounded-2xl border border-dashed border-slate-200 p-4">
-                    <p className="text-xs text-slate-400">No workers assigned to this department yet.</p>
+                  <div className="text-center py-8 space-y-2 bg-[#F1EEE8] rounded-2xl border border-dashed border-[#E6E1D8] p-4">
+                    <p className="text-xs text-[#5E5A52]">No workers assigned to this department yet.</p>
                     <button
                       onClick={() => setIsWorkerModalOpen(true)}
-                      className="btn btn-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold gap-1 border-none shadow-xs"
+                      className="btn btn-xs bg-[#141414] hover:bg-[#26241f] text-[#F7F5F1] rounded-full font-semibold px-3.5 gap-1 border-none"
                     >
                       <UserPlus size={12} /> Search & Add Workers
                     </button>
                   </div>
                 ) : (
                   deptDetails.members.map((m) => (
-                    <div key={m.id} className="p-3 rounded-2xl bg-slate-50/80 border border-slate-200 flex items-center justify-between gap-2 shadow-xs">
+                    <div key={m.id} className="p-3 rounded-2xl bg-[#F1EEE8] border border-[#E6E1D8] flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div className="avatar">
-                          <div className="w-8 h-8 rounded-full ring-2 ring-indigo-200">
+                          <div className="w-8 h-8 rounded-full ring-1 ring-[#E6E1D8]">
                             <img src={m.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${m.name}`} alt={m.name} />
                           </div>
                         </div>
                         <div className="min-w-0">
-                          <div className="font-bold text-xs text-slate-900 truncate">{m.name}</div>
-                          <div className="text-[11px] font-mono text-indigo-600 font-semibold truncate">{m.phone || 'No phone'}</div>
+                          <div className="font-bold text-xs text-[#141414] truncate">{m.name}</div>
+                          <div className="text-[11px] font-mono text-[#5E5A52] font-semibold truncate">{m.phone || 'No phone'}</div>
                         </div>
                       </div>
 
@@ -499,7 +499,7 @@ export const TeamLeaderDashboard = () => {
                       <div className="flex items-center gap-1">
                         <a
                           href={`tel:${m.phone ? m.phone.replace(/[^0-9+]/g, '') : ''}`}
-                          className="btn btn-ghost btn-circle btn-xs text-emerald-600 hover:bg-emerald-50"
+                          className="btn btn-ghost btn-circle btn-xs text-[#2F8F5B] hover:bg-[#2F8F5B]/10"
                           title={`Call ${m.name}`}
                         >
                           <Phone size={13} />
@@ -508,14 +508,14 @@ export const TeamLeaderDashboard = () => {
                           href={`https://wa.me/${m.phone ? m.phone.replace(/[^0-9]/g, '') : ''}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="btn btn-ghost btn-circle btn-xs text-sky-600 hover:bg-sky-50"
+                          className="btn btn-ghost btn-circle btn-xs text-[#141414] hover:bg-[#E6E1D8]"
                           title={`WhatsApp message to ${m.name}`}
                         >
                           <ExternalLink size={13} />
                         </a>
                         <button
                           onClick={() => handleRemoveMember(m.membershipId)}
-                          className="btn btn-ghost btn-circle btn-xs text-rose-400 hover:text-rose-600 hover:bg-rose-50"
+                          className="btn btn-ghost btn-circle btn-xs text-[#8F2D20]/70 hover:text-[#8F2D20] hover:bg-[#8F2D20]/10"
                           title={`Remove ${m.name} from department`}
                         >
                           <UserX size={13} />

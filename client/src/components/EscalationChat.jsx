@@ -305,7 +305,7 @@ export const EscalationChat = () => {
     return parts.map((part, i) => {
       if (part.startsWith('@')) {
         return (
-          <span key={i} className="inline-flex items-center gap-0.5 px-1.5 py-0.5 mx-0.5 rounded-md bg-indigo-100 text-indigo-700 font-bold text-xs">
+          <span key={i} className="inline-flex items-center gap-0.5 px-1.5 py-0.5 mx-0.5 rounded-md bg-[#FBF0DA] text-[#8A5A00] font-bold text-xs">
             <AtSign size={11} />
             {part.slice(1)}
           </span>
@@ -319,73 +319,73 @@ export const EscalationChat = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end transition-opacity">
-      <div className="w-full max-w-2xl bg-white h-full shadow-2xl flex flex-col border-l border-slate-200 animate-in slide-in-from-right duration-200 text-left">
+      <div className="w-full max-w-2xl bg-white h-full shadow-2xl flex flex-col border-l border-[#E6E1D8] animate-in slide-in-from-right duration-200 text-left">
         
         {/* Header: Issue Summary & Hierarchy Badge */}
-        <div className="p-4 bg-slate-50 border-b border-slate-200 flex flex-col gap-2.5">
+        <div className="p-4 bg-[#F1EEE8] border-b border-[#E6E1D8] flex flex-col gap-2.5">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <div className={`p-2.5 rounded-2xl text-white shadow-sm ${
-                isResolved ? 'bg-emerald-600' : isEscalated ? 'bg-rose-600 animate-pulse' : 'bg-amber-500'
+                isResolved ? 'bg-[#2F8F5B]' : isEscalated ? 'bg-[#8F2D20] animate-pulse' : 'bg-[#F5A524] text-[#1a1200]'
               }`}>
                 {isResolved ? <CheckCircle2 size={20} /> : isEscalated ? <ShieldAlert size={20} /> : <AlertOctagon size={20} />}
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className={`badge badge-sm font-bold shadow-xs ${
-                    isResolved ? 'badge-success text-white' : isEscalated ? 'badge-error text-white font-mono' : 'badge-warning text-slate-900'
+                  <span className={`badge badge-sm font-bold shadow-xs border-none ${
+                    isResolved ? 'bg-[#2F8F5B] text-white' : isEscalated ? 'bg-[#8F2D20] text-white font-mono' : 'bg-[#141414] text-[#F7F5F1]'
                   }`}>
                     {isResolved ? 'RESOLVED' : isEscalated ? '🔴 ESCALATED' : '🟡 LOCAL DEPT'}
                   </span>
-                  <span className="badge badge-sm bg-white text-slate-700 border border-slate-200 font-semibold">
+                  <span className="badge badge-sm bg-white text-[#141414] border border-[#E6E1D8] font-semibold">
                     {issueData?.category || 'Problem'}
                   </span>
-                  <span className="text-xs text-slate-500">
-                    Dept: <strong className="text-indigo-600">{issueData?.departmentId?.name || issueData?.departmentName || 'Department'}</strong>
+                  <span className="text-xs text-[#5E5A52]">
+                    Dept: <strong className="text-[#8A5A00]">{issueData?.departmentId?.name || issueData?.departmentName || 'Department'}</strong>
                   </span>
                 </div>
-                <h2 className="font-display font-bold text-base sm:text-lg text-slate-900 mt-1 leading-snug">
+                <h2 className="font-display font-bold text-base sm:text-lg text-[#141414] mt-1 leading-snug">
                   {issueData?.title || 'Operational Issue'}
                 </h2>
               </div>
             </div>
 
-            <button onClick={closeIssueChat} className="btn btn-ghost btn-circle btn-sm text-slate-500 hover:text-slate-900">
+            <button onClick={closeIssueChat} className="btn btn-ghost btn-circle btn-sm text-[#5E5A52] hover:text-[#141414]">
               <X size={18} />
             </button>
           </div>
 
           {/* Attached Task Context */}
           {issueData?.taskId && (
-            <div className="bg-white rounded-xl p-2.5 border border-slate-200 text-xs flex items-center justify-between shadow-xs">
-              <span className="text-slate-600 truncate">
-                Attached Task: <strong className="text-slate-900 font-semibold">{issueData.taskId?.title || 'Task'}</strong>
+            <div className="bg-white rounded-xl p-2.5 border border-[#E6E1D8] text-xs flex items-center justify-between shadow-xs">
+              <span className="text-[#5E5A52] truncate">
+                Attached Task: <strong className="text-[#141414] font-semibold">{issueData.taskId?.title || 'Task'}</strong>
               </span>
-              <span className={`badge badge-xs font-bold ${issueData.taskId?.status === 'BLOCKED' ? 'badge-error text-white' : 'badge-info text-white'}`}>
+              <span className={`badge badge-xs font-bold border-none ${issueData.taskId?.status === 'BLOCKED' ? 'bg-[#8F2D20] text-white' : 'bg-[#141414] text-[#F7F5F1]'}`}>
                 {issueData.taskId?.status || 'BLOCKED'}
               </span>
             </div>
           )}
 
           {/* Connected Participants Channel Status */}
-          <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-200/60">
-            <div className="flex items-center gap-1.5 text-slate-600 flex-wrap">
+          <div className="flex items-center justify-between text-xs pt-1 border-t border-[#E6E1D8]">
+            <div className="flex items-center gap-1.5 text-[#5E5A52] flex-wrap">
               {isEscalated ? (
                 <>
-                  <Radio size={14} className="text-rose-600 animate-pulse shrink-0" />
-                  <span className="font-bold text-rose-600">Escalated Channel:</span>
-                  <span className="font-medium text-slate-800">
+                  <Radio size={14} className="text-[#8F2D20] animate-pulse shrink-0" />
+                  <span className="font-bold text-[#8F2D20]">Escalated Channel:</span>
+                  <span className="font-medium text-[#141414]">
                     Worker ({issueData?.reportedBy?.name || 'Worker'}) ↔ Team Leader ↔ Event Creator
                   </span>
                 </>
               ) : (
                 <>
-                  <Lock size={13} className="text-amber-600 shrink-0" />
-                  <span className="font-bold text-amber-700">Local Department Room:</span>
-                  <span className="font-medium text-slate-800">
+                  <Lock size={13} className="text-[#8A5A00] shrink-0" />
+                  <span className="font-bold text-[#8A5A00]">Local Department Room:</span>
+                  <span className="font-medium text-[#141414]">
                     Worker ({issueData?.reportedBy?.name || 'Worker'}) ↔ Team Leader
                   </span>
-                  <span className="text-[10px] text-slate-400 italic">(Creator not in channel)</span>
+                  <span className="text-[10px] text-[#948F84] italic">(Creator not in channel)</span>
                 </>
               )}
             </div>
@@ -393,12 +393,12 @@ export const EscalationChat = () => {
         </div>
 
         {/* Action Banner (Escalate or Resolve) */}
-        <div className="bg-slate-100/80 px-4 py-2 border-b border-slate-200 flex items-center justify-between gap-2 flex-wrap">
+        <div className="bg-[#F7F5F1] px-4 py-2 border-b border-[#E6E1D8] flex items-center justify-between gap-2 flex-wrap">
           {!isResolved && !isEscalated && (user.role === 'TEAM_LEADER' || user.role === 'EVENT_CREATOR') && (
             <button
               onClick={handleEscalateIssue}
               disabled={escalating}
-              className="btn btn-xs bg-rose-600 hover:bg-rose-700 text-white font-bold gap-1 rounded-xl shadow-xs border-none touch-active"
+              className="btn btn-xs bg-[#8F2D20] hover:bg-[#8F2D20]/90 text-white font-bold gap-1 rounded-full px-3 shadow-xs border-none touch-active"
               title="Escalate problem to Event Creator"
             >
               <ShieldAlert size={14} />
@@ -410,7 +410,7 @@ export const EscalationChat = () => {
             <button
               onClick={handleResolveIssue}
               disabled={resolving}
-              className="btn btn-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-1 ml-auto rounded-xl shadow-xs border-none touch-active"
+              className="btn btn-xs bg-[#2F8F5B] hover:bg-[#2F8F5B]/90 text-white font-bold gap-1 ml-auto rounded-full px-3 shadow-xs border-none touch-active"
             >
               <CheckCircle2 size={14} />
               {resolving ? 'Resolving...' : '✓ Mark Issue as RESOLVED'}
@@ -418,21 +418,21 @@ export const EscalationChat = () => {
           )}
 
           {isResolved && (
-            <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-bold">
-              <CheckCircle2 size={16} className="text-emerald-600" />
+            <div className="flex items-center gap-1.5 text-xs text-[#2F8F5B] font-bold">
+              <CheckCircle2 size={16} className="text-[#2F8F5B]" />
               <span>Issue resolved by {issueData?.resolvedBy || 'Team'}</span>
             </div>
           )}
         </div>
 
         {/* Chat Message Stream */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F7F5F1]">
           {loading ? (
             <div className="flex justify-center items-center h-48">
-              <span className="loading loading-spinner text-primary"></span>
+              <span className="loading loading-spinner text-[#141414]"></span>
             </div>
           ) : messages.length === 0 ? (
-            <div className="text-center py-16 text-xs text-slate-400">
+            <div className="text-center py-16 text-xs text-[#948F84]">
               No messages in this thread yet. Send a message to start communicating.
             </div>
           ) : (
@@ -448,31 +448,31 @@ export const EscalationChat = () => {
                   className={`chat ${isMe ? 'chat-end' : 'chat-start'}`}
                 >
                   <div className="chat-image avatar">
-                    <div className="w-8 h-8 rounded-full ring-1 ring-slate-200">
+                    <div className="w-8 h-8 rounded-full ring-1 ring-[#E6E1D8]">
                       <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${msg.senderName}`} alt={msg.senderName} />
                     </div>
                   </div>
                   
                   <div className="chat-header text-xs flex items-center gap-1.5 mb-1">
-                    <span className="font-bold text-slate-900">{msg.senderName}</span>
-                    <span className={`badge badge-xs font-bold ${
-                      isCreator ? 'bg-purple-100 text-purple-800' : isLeader ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-800'
+                    <span className="font-bold text-[#141414]">{msg.senderName}</span>
+                    <span className={`badge badge-xs font-bold border-none ${
+                      isCreator ? 'bg-[#141414] text-[#F7F5F1]' : isLeader ? 'bg-[#FBF0DA] text-[#8A5A00]' : 'bg-[#E6E1D8] text-[#141414]'
                     }`}>
                       {msg.senderRole?.replace('_', ' ')}
                     </span>
-                    <time className="text-[10px] text-slate-400 font-mono">
+                    <time className="text-[10px] text-[#948F84] font-mono">
                       {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </time>
                   </div>
 
                   <div className={`chat-bubble text-sm leading-relaxed rounded-2xl shadow-xs ${
                     isSystemNote 
-                      ? 'bg-slate-200 text-slate-900 border border-slate-300 font-mono text-xs'
+                      ? 'bg-[#E6E1D8] text-[#141414] border border-[#D4CEC2] font-mono text-xs'
                       : isMe 
-                        ? 'bg-indigo-600 text-white font-medium' 
+                        ? 'bg-[#141414] text-[#F7F5F1] font-medium' 
                         : isCreator 
-                          ? 'bg-purple-700 text-white font-medium' 
-                          : 'bg-white text-slate-900 border border-slate-200'
+                          ? 'bg-[#FBF0DA] text-[#141414] border border-[#F5A524]/40 font-medium' 
+                          : 'bg-white text-[#141414] border border-[#E6E1D8]'
                   }`}>
                     {renderMessageContent(msg.message)}
                   </div>
@@ -481,8 +481,8 @@ export const EscalationChat = () => {
             })
           )}
           {typingUser && (
-            <div className="text-xs text-slate-500 italic flex items-center gap-1.5 pl-2">
-              <span className="loading loading-dots loading-xs text-primary"></span>
+            <div className="text-xs text-[#5E5A52] italic flex items-center gap-1.5 pl-2">
+              <span className="loading loading-dots loading-xs text-[#141414]"></span>
               <span>{typingUser} is typing...</span>
             </div>
           )}
@@ -491,25 +491,25 @@ export const EscalationChat = () => {
 
         {/* Creator Quick Instruction Chips */}
         {user.role === 'EVENT_CREATOR' && isEscalated && !isResolved && (
-          <div className="px-4 py-2 bg-slate-100 border-t border-slate-200 flex items-center gap-1.5 overflow-x-auto text-xs">
-            <span className="text-[10px] uppercase font-bold text-indigo-700 shrink-0 flex items-center gap-0.5">
+          <div className="px-4 py-2 bg-[#F1EEE8] border-t border-[#E6E1D8] flex items-center gap-1.5 overflow-x-auto text-xs">
+            <span className="text-[10px] uppercase font-bold text-[#8A5A00] shrink-0 flex items-center gap-0.5">
               <Sparkles size={12} /> Presets:
             </span>
             <button 
               onClick={() => sendQuickInstruction("Use the backup equipment from Central Storage. Reallocating immediately.")}
-              className="badge bg-white hover:bg-indigo-50 hover:border-indigo-300 border border-slate-200 cursor-pointer text-[11px] py-2 whitespace-nowrap text-slate-700 font-medium"
+              className="badge bg-white hover:bg-[#FBF0DA] hover:border-[#F5A524]/40 border border-[#E6E1D8] cursor-pointer text-[11px] py-2 whitespace-nowrap text-[#141414] font-medium"
             >
               📦 Backup in Storage
             </button>
             <button 
               onClick={() => sendQuickInstruction("Approving 2 additional ground workers to assist your team.")}
-              className="badge bg-white hover:bg-indigo-50 hover:border-indigo-300 border border-slate-200 cursor-pointer text-[11px] py-2 whitespace-nowrap text-slate-700 font-medium"
+              className="badge bg-white hover:bg-[#FBF0DA] hover:border-[#F5A524]/40 border border-[#E6E1D8] cursor-pointer text-[11px] py-2 whitespace-nowrap text-[#141414] font-medium"
             >
               👥 Assign Extra Workers
             </button>
             <button 
               onClick={() => sendQuickInstruction("Emergency purchase authorized. Keep the invoice receipt.")}
-              className="badge bg-white hover:bg-indigo-50 hover:border-indigo-300 border border-slate-200 cursor-pointer text-[11px] py-2 whitespace-nowrap text-slate-700 font-medium"
+              className="badge bg-white hover:bg-[#FBF0DA] hover:border-[#F5A524]/40 border border-[#E6E1D8] cursor-pointer text-[11px] py-2 whitespace-nowrap text-[#141414] font-medium"
             >
               💳 Purchase Approved
             </button>
@@ -518,12 +518,12 @@ export const EscalationChat = () => {
 
         {/* @ Mention Autocomplete Popup - Strictly shows members in this particular chat */}
         {mentionQuery !== null && mentionSuggestions.length > 0 && (
-          <div className="mx-3 mb-1 bg-white border border-slate-200 rounded-2xl shadow-modal p-2 z-20 animate-in slide-in-from-bottom-2">
-            <div className="text-[10px] font-bold uppercase text-slate-400 px-2.5 py-1 flex items-center justify-between">
+          <div className="mx-3 mb-1 bg-white border border-[#E6E1D8] rounded-2xl shadow-modal p-2 z-20 animate-in slide-in-from-bottom-2">
+            <div className="text-[10px] font-bold uppercase text-[#948F84] px-2.5 py-1 flex items-center justify-between">
               <span className="flex items-center gap-1">
-                <AtSign size={12} className="text-primary" /> Mention in this Chat:
+                <AtSign size={12} className="text-[#8A5A00]" /> Mention in this Chat:
               </span>
-              <span className="badge badge-xs bg-slate-100 text-slate-500 font-mono">
+              <span className="badge badge-xs bg-[#F1EEE8] text-[#5E5A52] border-none font-mono">
                 {mentionSuggestions.length} in room
               </span>
             </div>
@@ -533,15 +533,15 @@ export const EscalationChat = () => {
                   key={u.id}
                   type="button"
                   onClick={() => handleSelectMention(u)}
-                  className="w-full text-left p-2 rounded-xl hover:bg-indigo-50 hover:text-indigo-700 flex items-center justify-between gap-2 text-xs transition-colors"
+                  className="w-full text-left p-2 rounded-xl hover:bg-[#F1EEE8] flex items-center justify-between gap-2 text-xs transition-colors"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className="w-6 h-6 rounded-full bg-slate-100 overflow-hidden ring-1 ring-slate-200 shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-[#F1EEE8] overflow-hidden ring-1 ring-[#E6E1D8] shrink-0">
                       <img src={u.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${u.name}`} alt={u.name} />
                     </div>
-                    <span className="font-bold text-slate-800 truncate">{u.name}</span>
+                    <span className="font-bold text-[#141414] truncate">{u.name}</span>
                   </div>
-                  <span className="badge badge-xs bg-slate-100 text-slate-600 font-mono uppercase shrink-0">
+                  <span className="badge badge-xs bg-[#E6E1D8] text-[#141414] border-none font-mono uppercase shrink-0">
                     {u.role === 'EVENT_CREATOR' ? '👑 CREATOR' : u.role === 'TEAM_LEADER' ? '👔 LEADER' : '👷 WORKER'}
                   </span>
                 </button>
@@ -551,7 +551,7 @@ export const EscalationChat = () => {
         )}
 
         {/* Message Input Box with @ Mention prompt */}
-        <form onSubmit={handleSendMessage} className="p-3 bg-white border-t border-slate-200 flex flex-col gap-1.5 pb-safe">
+        <form onSubmit={handleSendMessage} className="p-3 bg-white border-t border-[#E6E1D8] flex flex-col gap-1.5 pb-safe">
           <div className="flex items-center gap-2">
             <input
               ref={inputRef}
@@ -575,21 +575,21 @@ export const EscalationChat = () => {
                     ? "Reply to worker... (Type @ to mention)"
                     : "Message your Team Leader... (Type @ to mention)"
               }
-              className="input input-sm sm:input-md input-bordered flex-1 bg-slate-50 focus:bg-white rounded-2xl border-slate-200 focus:border-primary text-xs sm:text-sm text-slate-900"
+              className="input input-sm sm:input-md input-bordered flex-1 bg-[#F1EEE8] focus:bg-white rounded-2xl border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-xs sm:text-sm text-[#141414] placeholder:text-[#948F84]"
               disabled={isResolved}
             />
             <button
               type="submit"
               disabled={!inputText.trim() || isResolved}
-              className="btn btn-sm sm:btn-md bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl px-4 font-bold border-none shadow-sm touch-active disabled:bg-slate-200 disabled:text-slate-400"
+              className="btn btn-sm sm:btn-md bg-[#141414] hover:bg-[#26241f] text-[#F7F5F1] rounded-2xl px-4 font-bold border-none shadow-sm touch-active disabled:bg-[#E6E1D8] disabled:text-[#948F84]"
             >
               <Send size={16} />
             </button>
           </div>
           
-          <div className="flex items-center justify-between text-[10px] text-slate-400 px-1">
+          <div className="flex items-center justify-between text-[10px] text-[#948F84] px-1">
             <span className="flex items-center gap-1">
-              <AtSign size={10} className="text-primary" />
+              <AtSign size={10} className="text-[#8A5A00]" />
               Tip: Type <strong>@</strong> to mention someone in this chat
             </span>
           </div>

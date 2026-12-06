@@ -1,13 +1,23 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { authAPI } from '../services/api';
 import { auth, signOut } from '../firebase/firebaseConfig';
 import { onAuthStateChanged } from 'firebase/auth';
 
 const AuthContext = createContext();
 
+const readCachedUser = () => {
+  try {
+    const raw = localStorage.getItem('eventops_user');
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+};
+
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(() => readCachedUser());
+  const [loading, setLoading] = useState(() => !readCachedUser());
+  const recentLoginRef = useRef({ uid: null, at: 0 });
 
   // Synchronize Firebase Auth State with Backend Database Session
   useEffect(() => {
@@ -16,17 +26,21 @@ export const AuthProvider = ({ children }) => {
     if (auth) {
       unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
         if (fbUser) {
+          // Skip redundant /api/auth/login call if LoginView just authenticated this exact user
+          const isRecentManualLogin =
+            recentLoginRef.current.uid === fbUser.uid &&
+            Date.now() - recentLoginRef.current.at < 8000;
+          if (isRecentManualLogin) {
+            setLoading(false);
+            return;
+          }
+
           try {
             // Keep phone from cached user if already present
-            const cachedUserStr = localStorage.getItem('eventops_user');
-            let cachedPhone = null;
-            if (cachedUserStr) {
-              try {
-                cachedPhone = JSON.parse(cachedUserStr)?.phone || null;
-              } catch (err) {}
-            }
+            const cached = readCachedUser();
+            const cachedPhone = cached?.phone || null;
 
-            // Sync with backend
+            // Sync with backend in background (UI already hydrated if cached)
             const res = await authAPI.login({
               email: fbUser.email,
               name: fbUser.displayName || fbUser.email.split('@')[0],
@@ -45,13 +59,9 @@ export const AuthProvider = ({ children }) => {
           } catch (e) {
             console.error('[AuthSync] Error syncing Firebase user:', e);
             // Preserve existing session from localStorage if present instead of kicking to login
-            const cached = localStorage.getItem('eventops_user');
+            const cached = readCachedUser();
             if (cached) {
-              try {
-                setUser(JSON.parse(cached));
-              } catch (parseErr) {
-                setUser(null);
-              }
+              setUser(cached);
             }
           }
         } else {
@@ -62,16 +72,8 @@ export const AuthProvider = ({ children }) => {
         setLoading(false);
       });
     } else {
-      const stored = localStorage.getItem('eventops_user');
-      if (stored) {
-        try {
-          setUser(JSON.parse(stored));
-        } catch (e) {
-          setUser(null);
-        }
-      } else {
-        setUser(null);
-      }
+      const stored = readCachedUser();
+      setUser(stored);
       setLoading(false);
     }
 
@@ -81,6 +83,9 @@ export const AuthProvider = ({ children }) => {
   // Login handler
   const login = async (userData) => {
     try {
+      if (userData?.uid) {
+        recentLoginRef.current = { uid: userData.uid, at: Date.now() };
+      }
       const res = await authAPI.login(userData);
       if (res.data.success) {
         const loggedUser = {

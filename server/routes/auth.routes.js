@@ -42,13 +42,10 @@ router.get('/users', authMiddleware, async (req, res) => {
         ]
       };
     } else if (req.user.role === 'EVENT_CREATOR') {
-      // Find all events owned by or collaborated with this creator
+      // Find all events owned by this creator
       const myEvents = await Event.find({
-        $or: [
-          { createdBy: req.user._id },
-          { collaborators: req.user._id }
-        ]
-      }).select('_id collaborators createdBy').lean();
+        createdBy: req.user._id
+      }).select('_id createdBy').lean();
 
       const myEventIds = myEvents.map(e => e._id);
 
@@ -59,12 +56,9 @@ router.get('/users', authMiddleware, async (req, res) => {
       const allowedUserIds = new Set();
       allowedUserIds.add(req.user._id.toString());
 
-      // Add collaborators & creators of accessible events
+      // Add creator of accessible events
       myEvents.forEach(e => {
         if (e.createdBy) allowedUserIds.add(e.createdBy.toString());
-        if (Array.isArray(e.collaborators)) {
-          e.collaborators.forEach(c => allowedUserIds.add(c.toString()));
-        }
       });
 
       // Add leaders

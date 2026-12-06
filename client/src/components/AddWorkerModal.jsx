@@ -104,35 +104,35 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-lg shadow-modal p-5 sm:p-6 flex flex-col max-h-[88vh] animate-in zoom-in-95 duration-150 text-left">
+      <div className="bg-white border border-[#E6E1D8] rounded-3xl w-full max-w-lg shadow-modal p-5 sm:p-6 flex flex-col max-h-[88vh] animate-in zoom-in-95 duration-150 text-left">
         
         {/* Header */}
-        <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-3.5 border-b border-[#E6E1D8]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2.5 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100">
+            <div className="p-2.5 rounded-2xl bg-[#FBF0DA] text-[#8A5A00] border border-[#F5A524]/30">
               <UserPlus size={22} />
             </div>
             <div>
-              <h3 className="font-display font-bold text-base sm:text-lg text-slate-900">
+              <h3 className="font-display font-bold text-base sm:text-lg text-[#141414]">
                 Add Worker to {department.name}
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5E5A52]">
                 Assign registered workers or invite new team members
               </p>
             </div>
           </div>
-          <button onClick={onClose} className="btn btn-ghost btn-circle btn-sm text-slate-400 hover:text-slate-800">
+          <button onClick={onClose} className="btn btn-ghost btn-circle btn-sm text-[#948F84] hover:text-[#141414] hover:bg-[#F1EEE8]">
             <X size={18} />
           </button>
         </div>
 
         {/* Tab Selection */}
-        <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200 mt-4 text-xs">
+        <div className="flex bg-[#F1EEE8] p-1 rounded-2xl border border-[#E6E1D8] mt-4 text-xs">
           <button
             type="button"
             onClick={() => setActiveTab('search')}
             className={`flex-1 py-1.5 font-bold rounded-xl transition-all ${
-              activeTab === 'search' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              activeTab === 'search' ? 'bg-white text-[#141414] shadow-xs' : 'text-[#5E5A52] hover:text-[#141414]'
             }`}
           >
             🔍 Choose from Registered Workers ({availableWorkers.length})
@@ -141,7 +141,7 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
             type="button"
             onClick={() => setActiveTab('manual')}
             className={`flex-1 py-1.5 font-bold rounded-xl transition-all ${
-              activeTab === 'manual' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              activeTab === 'manual' ? 'bg-white text-[#141414] shadow-xs' : 'text-[#5E5A52] hover:text-[#141414]'
             }`}
           >
             ✍️ Quick Manual Add
@@ -152,29 +152,29 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
         {activeTab === 'search' && (
           <div className="flex-1 flex flex-col min-h-0 mt-3 space-y-3">
             <div className="relative">
-              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#948F84]" />
               <input
                 type="text"
                 placeholder="Search registered workers by name, phone, or email..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="input input-sm w-full pl-9 bg-slate-50 focus:bg-white rounded-xl border-slate-200 focus:border-indigo-600 text-xs text-slate-900"
+                className="input input-sm w-full pl-9 bg-[#F1EEE8] focus:bg-white rounded-xl border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-xs text-[#141414] placeholder:text-[#948F84]"
               />
             </div>
 
             <div className="flex-1 overflow-y-auto space-y-2 pr-1 max-h-60">
               {loading ? (
                 <div className="flex justify-center py-8">
-                  <span className="loading loading-spinner loading-sm text-primary"></span>
+                  <span className="loading loading-spinner loading-sm text-[#141414]"></span>
                 </div>
               ) : filteredWorkers.length === 0 ? (
-                <div className="text-center py-8 bg-slate-50 rounded-2xl border border-dashed border-slate-200 p-4 space-y-2">
-                  <p className="text-xs text-slate-500 font-medium">
+                <div className="text-center py-8 bg-[#F1EEE8] rounded-2xl border border-dashed border-[#E6E1D8] p-4 space-y-2">
+                  <p className="text-xs text-[#5E5A52] font-medium">
                     {search ? `No registered workers matching "${search}"` : 'No available workers to add.'}
                   </p>
                   <button
                     onClick={() => setActiveTab('manual')}
-                    className="btn btn-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold border-none shadow-xs"
+                    className="btn btn-xs bg-[#141414] hover:bg-[#26241f] text-[#F7F5F1] rounded-full font-semibold px-3.5 border-none shadow-xs"
                   >
                     + Add Worker Manually
                   </button>
@@ -185,20 +185,20 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
                   return (
                     <div
                       key={worker.id}
-                      className="p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-200 transition-all flex items-center justify-between gap-2 shadow-xs"
+                      className="p-3 rounded-2xl bg-[#F1EEE8] hover:bg-[#EAE4D9] border border-[#E6E1D8] transition-all flex items-center justify-between gap-2"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div className="avatar">
-                          <div className="w-8 h-8 rounded-full ring-1 ring-slate-200">
+                          <div className="w-8 h-8 rounded-full ring-1 ring-[#E6E1D8]">
                             <img src={worker.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${worker.name}`} alt={worker.name} />
                           </div>
                         </div>
                         <div className="min-w-0">
-                          <div className="font-bold text-xs text-slate-900 truncate flex items-center gap-1.5">
+                          <div className="font-bold text-xs text-[#141414] truncate flex items-center gap-1.5">
                             <span>{worker.name}</span>
-                            <span className="badge badge-xs bg-slate-200 text-slate-700 font-mono">WORKER</span>
+                            <span className="badge badge-xs bg-[#E6E1D8] text-[#141414] border-none font-mono">WORKER</span>
                           </div>
-                          <div className="text-[11px] font-mono text-slate-500 truncate">{worker.phone || worker.email}</div>
+                          <div className="text-[11px] font-mono text-[#5E5A52] truncate">{worker.phone || worker.email}</div>
                         </div>
                       </div>
 
@@ -206,7 +206,7 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
                         type="button"
                         onClick={() => handleAddRegisteredWorker(worker)}
                         disabled={isAdding}
-                        className="btn btn-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold gap-1 shrink-0 border-none shadow-xs touch-active"
+                        className="btn btn-xs bg-[#141414] hover:bg-[#26241f] text-[#F7F5F1] rounded-full font-semibold px-3 gap-1 shrink-0 border-none shadow-xs touch-active"
                       >
                         {isAdding ? (
                           <span className="loading loading-spinner loading-xs"></span>
@@ -228,7 +228,7 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
         {activeTab === 'manual' && (
           <form onSubmit={handleManualSubmit} className="space-y-3 mt-3 flex-1 overflow-y-auto pr-1">
             <div>
-              <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 block">
+              <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 block">
                 Full Name *
               </label>
               <input
@@ -237,12 +237,12 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
                 placeholder="e.g. Alex Johnson"
                 value={inviteName}
                 onChange={(e) => setInviteName(e.target.value)}
-                className="input input-sm input-bordered w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 focus:border-indigo-600 text-slate-900"
+                className="input input-sm input-bordered w-full bg-[#F1EEE8] focus:bg-white rounded-xl border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-[#141414] placeholder:text-[#948F84]"
               />
             </div>
 
             <div>
-              <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 block">
+              <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 block">
                 Mobile Number
               </label>
               <input
@@ -250,12 +250,12 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
                 placeholder="+880 1700-000000"
                 value={invitePhone}
                 onChange={(e) => setInvitePhone(e.target.value)}
-                className="input input-sm input-bordered w-full bg-slate-50 focus:bg-white rounded-xl font-mono text-xs border-slate-200 focus:border-indigo-600 text-slate-900"
+                className="input input-sm input-bordered w-full bg-[#F1EEE8] focus:bg-white rounded-xl font-mono text-xs border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-[#141414] placeholder:text-[#948F84]"
               />
             </div>
 
             <div>
-              <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 block">
+              <label className="label-text font-bold text-xs uppercase tracking-wider text-[#5E5A52] mb-1 block">
                 Email Address (Optional)
               </label>
               <input
@@ -263,7 +263,7 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
                 placeholder="alex@events.com"
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
-                className="input input-sm input-bordered w-full bg-slate-50 focus:bg-white rounded-xl text-xs border-slate-200 focus:border-indigo-600 text-slate-900"
+                className="input input-sm input-bordered w-full bg-[#F1EEE8] focus:bg-white rounded-xl text-xs border-[#E6E1D8] focus:border-[#141414] focus:outline-none text-[#141414] placeholder:text-[#948F84]"
               />
             </div>
 
@@ -271,7 +271,7 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
               <button
                 type="submit"
                 disabled={manualSubmitting || !inviteName.trim()}
-                className="btn btn-sm bg-indigo-600 hover:bg-indigo-700 text-white w-full rounded-xl font-bold gap-1 border-none shadow-sm touch-active"
+                className="btn btn-sm bg-[#F5A524] hover:bg-[#ffb83d] text-[#1a1200] disabled:bg-[#E6E1D8] disabled:text-[#948F84] w-full rounded-full font-semibold gap-1 border-none shadow-sm touch-active"
               >
                 {manualSubmitting ? (
                   <span className="loading loading-spinner loading-xs"></span>
@@ -286,8 +286,8 @@ export const AddWorkerModal = ({ isOpen, onClose, department, onMemberAdded }) =
         )}
 
         {/* Footer */}
-        <div className="flex justify-end pt-3 border-t border-slate-100 mt-3 pb-safe">
-          <button onClick={onClose} className="btn btn-sm btn-ghost text-slate-500">
+        <div className="flex justify-end pt-3 border-t border-[#E6E1D8] mt-3 pb-safe">
+          <button onClick={onClose} className="btn btn-sm btn-ghost text-[#5E5A52] hover:text-[#141414] hover:bg-[#F1EEE8] rounded-full">
             Cancel
           </button>
         </div>

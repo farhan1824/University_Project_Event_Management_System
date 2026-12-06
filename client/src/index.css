@@ -10,6 +10,31 @@
   }
 }
 
+@layer components {
+  .badge {
+    height: auto;
+    min-height: 1.5rem;
+    padding: 0.25rem 0.65rem;
+    line-height: 1.15;
+  }
+
+  .badge-sm {
+    height: auto;
+    min-height: 1.375rem;
+    padding: 0.225rem 0.6rem;
+    font-size: 0.72rem;
+    line-height: 1.1;
+  }
+
+  .badge-xs {
+    height: auto;
+    min-height: 1.25rem;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.6875rem;
+    line-height: 1.1;
+  }
+}
+
 /* Antigravity Minimalist Spatial Surfaces (Off White #FDFCF8 + Obsidian #101010) */
 .glass-panel {
   background: rgba(253, 252, 248, 0.94);
@@ -99,4 +124,119 @@
 
 .animate-pulse-subtle {
   animation: pulse-subtle 2.5s infinite ease-in-out;
+}
+
+/* Scoped styles for the Event Creator Dashboard editorial redesign */
+.creator-dash {
+  --c-bg: #F7F5F1;
+  --c-surface: #FFFFFF;
+  --c-sunk: #F1EEE8;
+  --c-line: #E6E1D8;
+  --c-ink: #141414;
+  --c-ink2: #5E5A52;
+  --c-ink3: #948F84;
+  --c-hero: #141414;
+  --c-hero-ink: #F7F5F1;
+  --c-hero-mute: #A8A296;
+  --c-hero-line: #2C2A26;
+  --c-amber: #F5A524;
+  --c-amber-ink: #8A5A00;
+  --c-amber-soft: #FBF0DA;
+  --c-ok: #2F8F5B;
+  --c-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  --c-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--c-body);
+  color: var(--c-ink);
+}
+
+.creator-font-display {
+  font-family: var(--c-display);
+}
+
+.creator-stats {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(5, 1fr);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.creator-stat {
+  padding: 18px 20px;
+  border-left: 1px solid var(--c-line);
+}
+
+.creator-stat:first-child {
+  border-left: 0;
+}
+
+@media (max-width: 900px) {
+  .creator-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .creator-stat:nth-child(4) {
+    border-left: 0;
+  }
+  .creator-stat:nth-child(n+4) {
+    border-top: 1px solid var(--c-line);
+  }
+}
+
+@media (max-width: 560px) {
+  .creator-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .creator-stat {
+    border-left: 0 !important;
+  }
+  .creator-stat:nth-child(even) {
+    border-left: 1px solid var(--c-line) !important;
+  }
+  .creator-stat:nth-child(n+3) {
+    border-top: 1px solid var(--c-line);
+  }
+}
+
+.creator-log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+.creator-log::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--c-line);
+}
+
+.creator-log li {
+  position: relative;
+  padding: 0 0 16px 22px;
+}
+
+.creator-log li:last-child {
+  padding-bottom: 0;
+}
+
+.creator-log li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-surface);
+  border: 1.5px solid var(--c-ink3);
+}
+
+.creator-log li.hl::before {
+  background: var(--c-amber);
+  border-color: var(--c-amber);
 }

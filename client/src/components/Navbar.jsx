@@ -87,15 +87,15 @@ export const Navbar = () => {
 
           {/* Event Selector Dropdown */}
           <div className="dropdown">
-            <label tabIndex={0} className="btn btn-sm btn-outline border-[#E3DBCC] hover:border-[#101010] bg-[#FDFCF8] hover:bg-[#F3F0E9] text-[#101010] flex items-center gap-1.5 max-w-[160px] sm:max-w-xs truncate normal-case rounded-xl shadow-xs">
+            <label tabIndex={0} className="btn btn-sm border border-[#E3DBCC] hover:border-[#101010] bg-[#FDFCF8] hover:bg-[#F3F0E9] text-[#101010] hover:text-[#101010] flex items-center gap-1.5 max-w-[160px] sm:max-w-xs truncate normal-case rounded-xl shadow-xs">
               <Calendar size={14} className="text-[#101010] shrink-0" />
               <span className="truncate font-semibold text-xs sm:text-sm">
                 {events.length === 0 ? 'No Assigned Events' : (currentEvent ? currentEvent.name : 'Select Event')}
               </span>
               <ChevronDown size={13} className="text-[#5C574E] shrink-0" />
             </label>
-            <ul tabIndex={0} className="dropdown-content z-50 menu p-2 shadow-modal bg-[#FDFCF8] border border-[#E3DBCC] rounded-2xl w-72 sm:w-80 mt-2">
-              <li className="menu-title text-[11px] font-bold uppercase tracking-wider text-[#5C574E] px-3 py-1">
+            <ul tabIndex={0} className="dropdown-content z-50 flex flex-col gap-1 p-2 shadow-modal bg-[#FDFCF8] border border-[#E3DBCC] rounded-2xl w-72 sm:w-80 mt-2">
+              <li className="text-[11px] font-bold uppercase tracking-wider text-[#5C574E] px-3 py-1">
                 Active Events ({events.length})
               </li>
               {events.length === 0 ? (
@@ -103,21 +103,33 @@ export const Navbar = () => {
                   No assigned events for your account
                 </li>
               ) : (
-                events.map((evt) => (
-                  <li key={evt.id}>
-                    <button
-                      onClick={() => switchEvent(evt.id)}
-                      className={`flex items-start justify-between p-2.5 rounded-xl transition-all ${selectedEventId === evt.id ? 'bg-[#101010] text-[#FDFCF8] font-bold' : 'hover:bg-[#F3F0E9] text-[#101010]'
+                events.map((evt) => {
+                  const isSelected = selectedEventId === evt.id;
+                  return (
+                    <li key={evt.id}>
+                      <button
+                        onClick={() => switchEvent(evt.id)}
+                        className={`w-full flex items-center justify-between gap-2 p-2.5 rounded-xl transition-all ${
+                          isSelected
+                            ? 'bg-[#101010] hover:bg-[#1E1E1E] text-[#FDFCF8] font-bold'
+                            : 'bg-transparent hover:bg-[#F3F0E9] text-[#101010]'
                         }`}
-                    >
-                      <div className="flex flex-col text-left">
-                        <span className="text-xs sm:text-sm font-semibold">{evt.name}</span>
-                        <span className="text-[11px] text-[#5C574E]">{evt.location}</span>
-                      </div>
-                      <HealthBadge status={evt.healthStatus} label={evt.healthStatus === 'CRITICAL' ? '🔴' : evt.healthStatus === 'ATTENTION_NEEDED' ? '🟡' : '🟢'} size="sm" />
-                    </button>
-                  </li>
-                ))
+                      >
+                        <div className="flex flex-col text-left min-w-0">
+                          <span className={`text-xs sm:text-sm font-semibold truncate ${isSelected ? 'text-[#FDFCF8]' : 'text-[#101010]'}`}>
+                            {evt.name}
+                          </span>
+                          <span className={`text-[11px] truncate ${isSelected ? 'text-[#E3DBCC]' : 'text-[#5C574E]'}`}>
+                            {evt.location}
+                          </span>
+                        </div>
+                        <div className="shrink-0">
+                          <HealthBadge status={evt.healthStatus} label={evt.healthStatus === 'CRITICAL' ? '🔴' : evt.healthStatus === 'ATTENTION_NEEDED' ? '🟡' : '🟢'} size="sm" />
+                        </div>
+                      </button>
+                    </li>
+                  );
+                })
               )}
             </ul>
           </div>
@@ -158,7 +170,7 @@ export const Navbar = () => {
             >
               <Bell size={18} />
               {unreadCount > 0 && (
-                <span className="badge badge-xs bg-[#8F2D20] text-[#FDFCF8] absolute -top-0.5 -right-0.5 text-[10px] font-bold px-1.5 py-0.5 shadow-sm">
+                <span className="badge badge-xs min-h-0 h-4 bg-[#8F2D20] text-[#FDFCF8] absolute -top-0.5 -right-0.5 text-[10px] font-bold px-1.5 py-0.5 shadow-sm">
                   {unreadCount}
                 </span>
               )}
@@ -225,7 +237,7 @@ export const Navbar = () => {
               </div>
               <ChevronDown size={14} className="text-[#5C574E] shrink-0 ml-0.5" />
             </label>
-            <ul tabIndex={0} className="dropdown-content z-50 menu p-2 shadow-modal bg-[#FDFCF8] border border-[#E3DBCC] rounded-2xl w-64 mt-2 space-y-1">
+            <ul tabIndex={0} className="dropdown-content z-50 flex flex-col p-2 shadow-modal bg-[#FDFCF8] border border-[#E3DBCC] rounded-2xl w-64 mt-2 space-y-1">
               <div className="px-3 py-2.5 border-b border-[#E3DBCC]">
                 <div className="font-bold text-[#101010] text-sm">{user?.name}</div>
                 <div className="text-[11px] text-[#5C574E] truncate mt-0.5">{user?.email}</div>
@@ -240,7 +252,7 @@ export const Navbar = () => {
                 <li>
                   <button
                     onClick={() => setIsRoleModalOpen(true)}
-                    className="text-xs font-bold text-[#101010] flex items-center gap-2 py-2 hover:bg-[#F3F0E9] rounded-xl"
+                    className="w-full text-xs font-bold text-[#101010] flex items-center gap-2 px-3 py-2 hover:bg-[#F3F0E9] rounded-xl transition-colors"
                   >
                     <ShieldCheck size={15} /> Manage Roles & Teams
                   </button>
@@ -250,7 +262,7 @@ export const Navbar = () => {
               <li>
                 <button
                   onClick={logout}
-                  className="text-xs font-bold text-[#8F2D20] flex items-center gap-2 py-2 hover:bg-[#8F2D20]/10 rounded-xl"
+                  className="w-full text-xs font-bold text-[#8F2D20] flex items-center gap-2 px-3 py-2 hover:bg-[#8F2D20]/10 rounded-xl transition-colors"
                 >
                   <LogOut size={15} /> Log Out
                 </button>

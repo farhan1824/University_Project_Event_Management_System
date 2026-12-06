@@ -222,14 +222,14 @@ export const WorkerDashboard = () => {
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className={`badge badge-sm font-bold shadow-xs ${
+                          <span className={`badge badge-sm font-bold shadow-xs border-none ${
                             isBlocked 
-                              ? 'badge-error text-white animate-pulse' 
+                              ? 'bg-[#8F2D20] text-white animate-pulse' 
                               : isPendingApproval 
-                                ? 'badge-warning text-slate-900 font-bold' 
+                                ? 'bg-[#FBF0DA] text-[#8A5A00] font-bold' 
                                 : isOverdue 
-                                  ? 'badge-warning text-slate-900' 
-                                  : 'bg-indigo-600 text-white'
+                                  ? 'bg-[#FBF0DA] text-[#8A5A00]' 
+                                  : 'bg-[#141414] text-[#F7F5F1]'
                           }`}>
                             {isBlocked 
                               ? 'BLOCKED / PROBLEM' 
@@ -239,15 +239,15 @@ export const WorkerDashboard = () => {
                                   ? 'OVERDUE' 
                                   : 'WORKING NOW'}
                           </span>
-                          <span className="badge badge-sm bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold">
+                          <span className="badge badge-sm bg-[#F1EEE8] text-[#5E5A52] border border-[#E6E1D8] text-xs font-semibold">
                             {task.departmentName}
                           </span>
                         </div>
-                        <h3 className="font-display font-bold text-lg text-slate-900 mt-2 leading-snug">
+                        <h3 className="font-display font-bold text-lg text-[#141414] mt-2 leading-snug">
                           {task.title}
                         </h3>
                         {task.description && (
-                          <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                          <p className="text-xs text-[#5E5A52] mt-1 leading-relaxed">
                             {task.description}
                           </p>
                         )}
@@ -255,23 +255,23 @@ export const WorkerDashboard = () => {
                     </div>
 
                     {/* Deadline & Progress Pill */}
-                    <div className="flex items-center justify-between text-xs bg-slate-50 p-2.5 rounded-2xl border border-slate-200/80">
-                      <span className="flex items-center gap-1.5 text-slate-600 font-medium">
-                        <Clock size={13} className="text-amber-500" />
-                        Target: <strong className="text-slate-900 font-bold">{new Date(task.deadline).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong>
+                    <div className="flex items-center justify-between text-xs bg-[#F1EEE8] p-2.5 rounded-2xl border border-[#E6E1D8]">
+                      <span className="flex items-center gap-1.5 text-[#5E5A52] font-medium">
+                        <Clock size={13} className="text-[#8A5A00]" />
+                        Target: <strong className="text-[#141414] font-bold">{new Date(task.deadline).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong>
                       </span>
-                      <span className="font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-100">
+                      <span className="font-bold text-[#8A5A00] bg-[#FBF0DA] px-2.5 py-0.5 rounded-full border border-[#F5A524]/30">
                         {task.progress}% Done
                       </span>
                     </div>
 
                     {/* Rework Request Feedback Alert */}
                     {task.feedbackNotes && !isPendingApproval && (
-                      <div className="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-xs space-y-1">
-                        <div className="font-bold text-amber-800 flex items-center gap-1">
+                      <div className="p-3 bg-[#FBF0DA] border border-[#F5A524]/40 rounded-2xl text-xs space-y-1">
+                        <div className="font-bold text-[#8A5A00] flex items-center gap-1">
                           <RotateCcw size={14} /> Team Leader Requested Changes:
                         </div>
-                        <p className="text-slate-700 pl-4 italic">
+                        <p className="text-[#141414] pl-4 italic">
                           "{task.feedbackNotes}"
                         </p>
                       </div>
@@ -302,7 +302,7 @@ export const WorkerDashboard = () => {
                         </div>
                         <button
                           onClick={() => setSelectedTaskForProof(task)}
-                          className="btn btn-xs btn-outline border-amber-400 text-amber-800 hover:bg-amber-100 rounded-xl text-[11px]"
+                          className="btn btn-xs bg-transparent border border-amber-400 text-amber-800 hover:bg-amber-100 hover:border-amber-500 hover:text-amber-900 rounded-xl text-[11px] shadow-none"
                         >
                           Re-submit
                         </button>
@@ -336,42 +336,42 @@ export const WorkerDashboard = () => {
           {/* Pending / Not Started Tasks */}
           {pendingTasks.length > 0 && (
             <div className="space-y-3">
-              <h2 className="font-display font-bold text-xs uppercase tracking-widest text-slate-500 flex items-center gap-1.5 px-1">
+              <h2 className="font-display font-bold text-xs uppercase tracking-widest text-[#5E5A52] flex items-center gap-1.5 px-1">
                 <Clock size={14} /> Pending to Start ({pendingTasks.length})
               </h2>
 
               {pendingTasks.map((task) => (
                 <div
                   key={task.id}
-                  className="card-premium p-5 space-y-3 bg-white border-slate-200"
+                  className="bg-white border border-[#E6E1D8] rounded-[20px] p-5 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="badge badge-sm bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold mb-1">
+                      <span className="badge badge-sm bg-[#F1EEE8] text-[#5E5A52] border border-[#E6E1D8] text-xs font-semibold mb-1">
                         {task.departmentName}
                       </span>
-                      <h3 className="font-display font-bold text-base text-slate-900">
+                      <h3 className="font-display font-bold text-base text-[#141414]">
                         {task.title}
                       </h3>
                       {task.description && (
-                        <p className="text-xs text-slate-600 mt-1">
+                        <p className="text-xs text-[#5E5A52] mt-1">
                           {task.description}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-slate-500 bg-slate-50 p-2 rounded-xl">
+                  <div className="flex items-center justify-between text-xs text-[#5E5A52] bg-[#F1EEE8] p-2.5 rounded-xl">
                     <span className="flex items-center gap-1 font-medium">
-                      <Clock size={13} className="text-slate-400" /> Deadline: {new Date(task.deadline).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      <Clock size={13} className="text-[#8A5A00]" /> Deadline: {new Date(task.deadline).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
-                    <span className="badge badge-xs bg-slate-200 text-slate-700 font-bold">{task.priority}</span>
+                    <span className="badge badge-xs bg-[#E6E1D8] text-[#141414] border-none font-bold">{task.priority}</span>
                   </div>
 
                   {/* 1-Tap Start Button */}
                   <button
                     onClick={() => handleStartTask(task)}
-                    className="btn btn-md bg-indigo-600 hover:bg-indigo-700 w-full text-white font-black text-sm rounded-2xl shadow-md shadow-indigo-600/20 gap-2 mt-1 border-none touch-active"
+                    className="btn btn-md bg-[#141414] hover:bg-[#26241f] w-full text-[#F7F5F1] font-bold text-sm rounded-full shadow-sm gap-2 mt-1 border-none touch-active"
                   >
                     <Play size={18} /> START THIS WORK
                   </button>
