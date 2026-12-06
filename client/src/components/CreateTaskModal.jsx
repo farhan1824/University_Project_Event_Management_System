@@ -123,7 +123,7 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
       <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-lg shadow-modal p-5 sm:p-6 animate-in zoom-in-95 duration-150 text-left max-h-[92vh] overflow-y-auto">
-        
+
         {/* Header */}
         <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
@@ -141,7 +141,7 @@ export const CreateTaskModal = ({ isOpen, onClose, defaultDepartmentId, onSucces
         </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-          
+
           {/* Department Selection */}
           <div>
             <label className="label-text font-bold text-xs uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1">

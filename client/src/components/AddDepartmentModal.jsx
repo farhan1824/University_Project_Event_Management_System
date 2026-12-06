@@ -69,7 +69,7 @@ export const AddDepartmentModal = ({ isOpen, onClose, onSuccess }) => {
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
       <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-md shadow-modal p-5 sm:p-6 animate-in zoom-in-95 duration-150 text-left">
-        
+
         {/* Header */}
         <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
@@ -129,9 +129,8 @@ export const AddDepartmentModal = ({ isOpen, onClose, onSuccess }) => {
                   key={c}
                   type="button"
                   onClick={() => setColorCode(c)}
-                  className={`w-7 h-7 rounded-full transition-transform ${
-                    colorCode === c ? 'scale-125 ring-2 ring-offset-2 ring-primary' : 'hover:scale-110'
-                  }`}
+                  className={`w-7 h-7 rounded-full transition-transform ${colorCode === c ? 'scale-125 ring-2 ring-offset-2 ring-primary' : 'hover:scale-110'
+                    }`}
                   style={{ backgroundColor: c }}
                 ></button>
               ))}

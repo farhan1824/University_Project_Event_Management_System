@@ -91,43 +91,43 @@ export const WorkerDashboard = () => {
     return (
       <div className="max-w-xl mx-auto space-y-5 pb-24 text-left">
         {/* Unassigned Worker Greeting */}
-        <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 text-white rounded-3xl p-6 shadow-xl shadow-slate-900/20 relative overflow-hidden">
+        <div className="bg-[#101010] text-[#FDFCF8] rounded-3xl p-6 shadow-xl shadow-black/10 border border-[#101010] relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="bg-white/10 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase text-indigo-200">
+            <span className="bg-[#FDFCF8]/10 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase text-[#FDFCF8]/80">
               👷 Ground Operations
             </span>
-            <span className="text-xs font-mono font-semibold text-slate-400 bg-white/5 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-mono font-semibold text-[#FDFCF8]/60 bg-[#FDFCF8]/5 px-2.5 py-0.5 rounded-full border border-[#FDFCF8]/10">
               Status: Available
             </span>
           </div>
 
-          <h1 className="font-display font-black text-2xl sm:text-3xl text-white mt-3 leading-tight">
+          <h1 className="font-display font-black text-2xl sm:text-3xl text-[#FDFCF8] mt-3 leading-tight">
             Welcome, {user.name}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#FDFCF8]/70 mt-1 leading-relaxed">
             Your worker profile is active and ready for event assignments.
           </p>
         </div>
 
         {/* Clean Empty State Notice */}
-        <div className="bg-white rounded-3xl border border-dashed border-slate-200 p-8 shadow-xs text-center space-y-4">
-          <div className="w-16 h-16 rounded-3xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto shadow-inner">
+        <div className="bg-[#FDFCF8] rounded-3xl border border-[#101010]/15 p-8 shadow-spatial text-center space-y-4">
+          <div className="w-16 h-16 rounded-3xl bg-[#101010] text-[#FDFCF8] flex items-center justify-center mx-auto shadow-md">
             <Layers size={30} />
           </div>
           <div className="space-y-1.5 max-w-sm mx-auto">
-            <h2 className="font-display font-black text-lg text-slate-900">
+            <h2 className="font-display font-black text-lg text-[#101010]">
               No Active Event Assignments
             </h2>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-[#101010]/60 leading-relaxed">
               You are not currently enrolled in any active events. You will only see events and operational tasks once an organizer or team leader assigns you to their team.
             </p>
           </div>
 
-          <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 text-xs text-slate-600 max-w-sm mx-auto text-left space-y-1.5">
-            <div className="font-bold text-slate-800 flex items-center gap-1.5">
+          <div className="p-4 bg-[#FDFCF8] rounded-2xl border border-[#101010]/10 text-xs text-[#101010]/70 max-w-sm mx-auto text-left space-y-1.5 shadow-xs">
+            <div className="font-bold text-[#101010] flex items-center gap-1.5">
               <span>🔔</span> Real-Time Updates
             </div>
-            <p className="text-slate-500">
+            <p className="text-[#101010]/60">
               As soon as a Team Leader adds you to a department or delegates an operational task to you, your active event, tasks, and live coordination chat will automatically appear here.
             </p>
           </div>
@@ -139,40 +139,38 @@ export const WorkerDashboard = () => {
   return (
     <div className="max-w-xl mx-auto space-y-5 pb-24 text-left">
       
-      {/* Worker Greeting Banner - Mobile Hero Card */}
-      <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 text-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-indigo-600/15 relative overflow-hidden">
-        <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
-        
-        <div className="relative z-10">
+      {/* Worker Greeting Banner - Solid Obsidian Card (No Gradients) */}
+      <div className="bg-[#101010] text-[#FDFCF8] rounded-3xl p-5 sm:p-6 shadow-xl shadow-black/10 border border-[#101010] relative overflow-hidden">
+        <div>
           <div className="flex items-center justify-between">
-            <span className="bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase text-white/95">
+            <span className="bg-[#FDFCF8]/10 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase text-[#FDFCF8]/90">
               👷 Ground Operations
             </span>
-            <span className="text-xs font-mono font-bold text-indigo-100 bg-black/20 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-mono font-bold text-[#FDFCF8] bg-[#FDFCF8]/10 px-2.5 py-0.5 rounded-full border border-[#FDFCF8]/15">
               {myTasks.length} Assigned
             </span>
           </div>
 
-          <h1 className="font-display font-black text-2xl sm:text-3xl text-white mt-3 leading-tight">
+          <h1 className="font-display font-black text-2xl sm:text-3xl text-[#FDFCF8] mt-3 leading-tight">
             {user.name}
           </h1>
-          <p className="text-xs sm:text-sm text-indigo-100/90 mt-1 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#FDFCF8]/80 mt-1 leading-relaxed">
             Tap <strong>Start</strong> when beginning, <strong>Submit Proof</strong> with live camera when done, or <strong>Report Problem</strong> if blocked.
           </p>
 
           {/* Quick Metrics Strip */}
-          <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/15 text-center">
-            <div className="bg-white/10 rounded-2xl p-2">
-              <div className="text-lg font-black">{activeTasks.length}</div>
-              <div className="text-[10px] text-indigo-200 uppercase font-semibold">Active</div>
+          <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#FDFCF8]/15 text-center">
+            <div className="bg-[#FDFCF8]/10 rounded-2xl p-2 border border-[#FDFCF8]/10">
+              <div className="text-lg font-black text-[#FDFCF8]">{activeTasks.length}</div>
+              <div className="text-[10px] text-[#FDFCF8]/70 uppercase font-semibold">Active</div>
             </div>
-            <div className="bg-white/10 rounded-2xl p-2">
-              <div className="text-lg font-black">{pendingTasks.length}</div>
-              <div className="text-[10px] text-indigo-200 uppercase font-semibold">To Start</div>
+            <div className="bg-[#FDFCF8]/10 rounded-2xl p-2 border border-[#FDFCF8]/10">
+              <div className="text-lg font-black text-[#FDFCF8]">{pendingTasks.length}</div>
+              <div className="text-[10px] text-[#FDFCF8]/70 uppercase font-semibold">To Start</div>
             </div>
-            <div className="bg-white/10 rounded-2xl p-2">
-              <div className="text-lg font-black text-emerald-300">{completedTasks.length}</div>
-              <div className="text-[10px] text-indigo-200 uppercase font-semibold">Completed</div>
+            <div className="bg-[#FDFCF8]/10 rounded-2xl p-2 border border-[#FDFCF8]/10">
+              <div className="text-lg font-black text-[#FDFCF8]">{completedTasks.length}</div>
+              <div className="text-[10px] text-[#FDFCF8]/70 uppercase font-semibold">Completed</div>
             </div>
           </div>
         </div>
@@ -180,15 +178,15 @@ export const WorkerDashboard = () => {
 
       {loading ? (
         <div className="flex justify-center items-center h-48">
-          <span className="loading loading-spinner loading-md text-primary"></span>
+          <span className="loading loading-spinner loading-md text-[#101010]"></span>
         </div>
       ) : myTasks.length === 0 ? (
-        <div className="text-center py-14 bg-white rounded-3xl border border-dashed border-slate-200 p-6 shadow-sm">
-          <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-primary flex items-center justify-center mx-auto mb-3">
+        <div className="text-center py-14 bg-[#FDFCF8] rounded-3xl border border-dashed border-[#101010]/20 p-6 shadow-sm">
+          <div className="w-14 h-14 rounded-2xl bg-[#101010] text-[#FDFCF8] flex items-center justify-center mx-auto mb-3">
             <Sparkles size={28} />
           </div>
-          <h3 className="font-display font-bold text-base text-slate-800">No Tasks Assigned Yet</h3>
-          <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
+          <h3 className="font-display font-bold text-base text-[#101010]">No Tasks Assigned Yet</h3>
+          <p className="text-xs text-[#101010]/60 mt-1 max-w-xs mx-auto">
             Your Team Leader has not assigned any tasks to your roster in this event. Relax or check in with your lead!
           </p>
         </div>
@@ -198,8 +196,8 @@ export const WorkerDashboard = () => {
           {/* Active / In Progress / Pending Approval / Blocked Tasks */}
           {activeTasks.length > 0 && (
             <div className="space-y-3">
-              <h2 className="font-display font-bold text-xs uppercase tracking-widest text-indigo-700 flex items-center gap-1.5 px-1">
-                <Zap size={14} className="text-indigo-600" /> Active Tasks ({activeTasks.length})
+              <h2 className="font-display font-bold text-xs uppercase tracking-widest text-[#101010] flex items-center gap-1.5 px-1">
+                <Zap size={14} className="text-[#101010]" /> Active Tasks ({activeTasks.length})
               </h2>
 
               {activeTasks.map((task) => {
@@ -210,14 +208,14 @@ export const WorkerDashboard = () => {
                 return (
                   <div
                     key={task.id}
-                    className={`card-premium p-5 space-y-4 transition-all ${
+                    className={`card-premium p-5 space-y-4 transition-all border-[#101010]/15 bg-[#FDFCF8] shadow-premium hover:shadow-premium-hover ${
                       isBlocked
-                        ? 'border-rose-300 bg-rose-50/40 glow-critical'
+                        ? 'border-[#101010] bg-[#FDFCF8]'
                         : isPendingApproval
-                          ? 'border-amber-300 bg-amber-50/40 glow-warning'
+                          ? 'border-[#101010] bg-[#FDFCF8]'
                           : isOverdue
-                            ? 'border-amber-300 bg-amber-50/30'
-                            : 'border-indigo-200 bg-white glow-primary'
+                            ? 'border-[#101010] bg-[#FDFCF8]'
+                            : 'border-[#101010]/20 bg-[#FDFCF8]'
                     }`}
                   >
                     {/* Header */}

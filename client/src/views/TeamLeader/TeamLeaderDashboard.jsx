@@ -149,24 +149,22 @@ export const TeamLeaderDashboard = () => {
   return (
     <div className="space-y-6 pb-24 text-left">
       
-      {/* Header Banner - Team Leader Command Hub */}
-      <div className="bg-gradient-to-br from-indigo-700 via-indigo-800 to-purple-900 text-white rounded-3xl p-5 sm:p-7 shadow-xl shadow-indigo-700/15 relative overflow-hidden">
-        <div className="absolute -right-8 -bottom-8 w-40 h-40 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-
+      {/* Header Banner - Team Leader Command Hub - Solid Obsidian (No Gradient) */}
+      <div className="bg-[#101010] text-[#FDFCF8] rounded-3xl p-5 sm:p-7 shadow-xl shadow-black/10 border border-[#101010] relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase text-white/95">
+              <span className="bg-[#FDFCF8]/10 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase text-[#FDFCF8]/90">
                 👔 Department Leader
               </span>
-              <span className="text-xs font-mono font-bold text-indigo-200 bg-black/20 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-mono font-bold text-[#FDFCF8] bg-[#FDFCF8]/10 px-2.5 py-0.5 rounded-full border border-[#FDFCF8]/15">
                 {myDepartments.length} Department(s)
               </span>
             </div>
-            <h1 className="font-display font-black text-2xl sm:text-3xl text-white mt-2 leading-tight">
+            <h1 className="font-display font-black text-2xl sm:text-3xl text-[#FDFCF8] mt-2 leading-tight">
               {user.name}
             </h1>
-            <p className="text-xs sm:text-sm text-indigo-100/90 mt-1 max-w-xl">
+            <p className="text-xs sm:text-sm text-[#FDFCF8]/80 mt-1 max-w-xl">
               Coordinate team rosters, delegate tasks, inspect worker completion photo proofs, and triage ground problems.
             </p>
           </div>
@@ -174,7 +172,7 @@ export const TeamLeaderDashboard = () => {
           <div className="flex items-center gap-2 flex-wrap pt-2 md:pt-0">
             <button
               onClick={() => setIsTaskModalOpen(true)}
-              className="btn btn-sm bg-white text-indigo-700 hover:bg-slate-100 rounded-xl font-bold gap-1.5 shadow-md border-none touch-active"
+              className="btn btn-sm bg-[#FDFCF8] text-[#101010] hover:bg-[#FDFCF8]/90 rounded-xl font-bold gap-1.5 shadow-md border border-[#FDFCF8] touch-active"
             >
               <Plus size={16} /> Create Task
             </button>

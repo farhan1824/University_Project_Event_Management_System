@@ -28,7 +28,7 @@ export const MobileBottomNav = ({ activeTab, onSelectTab, onQuickAction }) => {
   ) || 0;
 
   return (
-    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 backdrop-blur-xl border-t border-slate-200 shadow-bottom-nav pb-safe">
+    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FDFCF8]/95 backdrop-blur-xl border-t border-[#101010]/10 shadow-bottom-nav pb-safe">
       <div className="flex items-center justify-around px-2 py-1.5 max-w-md mx-auto">
         
         {/* WORKER BOTTOM NAV */}
@@ -38,8 +38,8 @@ export const MobileBottomNav = ({ activeTab, onSelectTab, onQuickAction }) => {
               onClick={() => onSelectTab && onSelectTab('tasks')}
               className={`flex flex-col items-center gap-0.5 py-1 px-3 rounded-2xl transition-all touch-active ${
                 activeTab === 'tasks' || !activeTab
-                  ? 'text-primary font-bold'
-                  : 'text-slate-400 hover:text-slate-600'
+                  ? 'text-[#101010] font-bold'
+                  : 'text-[#101010]/40 hover:text-[#101010]'
               }`}
             >
               <Zap size={20} className={activeTab === 'tasks' || !activeTab ? 'stroke-[2.5]' : 'stroke-2'} />
@@ -48,7 +48,7 @@ export const MobileBottomNav = ({ activeTab, onSelectTab, onQuickAction }) => {
 
             <button
               onClick={() => onQuickAction && onQuickAction('submit_proof')}
-              className="flex flex-col items-center -mt-4 bg-primary text-white p-2.5 rounded-2xl shadow-lg shadow-primary/30 active:scale-95 transition-transform"
+              className="flex flex-col items-center -mt-4 bg-[#101010] text-[#FDFCF8] p-2.5 rounded-2xl shadow-lg shadow-black/10 active:scale-95 transition-transform border border-[#101010]"
             >
               <Camera size={22} className="stroke-[2.5]" />
               <span className="text-[9px] font-bold mt-0.5">Proof</span>

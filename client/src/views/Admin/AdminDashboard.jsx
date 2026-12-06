@@ -79,35 +79,33 @@ export const AdminDashboard = () => {
   return (
     <div className="space-y-6 pb-20 text-left">
       
-      {/* 1. Master Admin Header Banner */}
-      <div className="bg-gradient-to-br from-purple-900 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-purple-900/20 relative overflow-hidden">
-        <div className="absolute -right-8 -bottom-8 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
+      {/* 1. Master Admin Header Banner - Solid Obsidian (No Gradient) */}
+      <div className="bg-[#101010] text-[#FDFCF8] rounded-3xl p-6 sm:p-8 shadow-xl shadow-black/10 border border-[#101010] relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="bg-amber-400 text-amber-950 px-3 py-1 rounded-full text-xs font-mono font-extrabold tracking-wider uppercase shadow-xs flex items-center gap-1.5">
+              <span className="bg-[#FDFCF8] text-[#101010] px-3 py-1 rounded-full text-xs font-mono font-black tracking-wider uppercase shadow-xs flex items-center gap-1.5">
                 <Crown size={14} /> Master Admin Authority
               </span>
-              <span className="bg-white/10 text-white/90 px-3 py-1 rounded-full text-xs font-mono">
+              <span className="bg-[#FDFCF8]/10 text-[#FDFCF8] px-3 py-1 rounded-full text-xs font-mono border border-[#FDFCF8]/15">
                 {user?.email}
               </span>
             </div>
 
-            <h1 className="font-display font-black text-2xl sm:text-3xl text-white tracking-tight">
+            <h1 className="font-display font-black text-2xl sm:text-3xl text-[#FDFCF8] tracking-tight">
               Event Creator Authorization Hub
             </h1>
 
-            <p className="text-xs sm:text-sm text-purple-200/90 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#FDFCF8]/80 max-w-2xl leading-relaxed">
               You are the designated master administrator. You have exclusive authority to appoint and authorize Event Creators.
             </p>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-xs text-purple-100 space-y-1 max-w-xs shrink-0">
-            <div className="font-bold flex items-center gap-1.5 text-white">
-              <Lock size={14} className="text-amber-400" /> Privacy Enforced
+          <div className="p-3.5 rounded-2xl bg-[#FDFCF8]/10 border border-[#FDFCF8]/15 text-xs text-[#FDFCF8] space-y-1 max-w-xs shrink-0">
+            <div className="font-bold flex items-center gap-1.5 text-[#FDFCF8]">
+              <Lock size={14} /> Privacy Enforced
             </div>
-            <p className="text-[11px] text-white/80 leading-tight">
+            <p className="text-[11px] text-[#FDFCF8]/70 leading-tight">
               Department workers and team leaders operating under an Event Creator are private and hidden from this console.
             </p>
           </div>
@@ -253,7 +251,7 @@ export const AdminDashboard = () => {
                         type="button"
                         disabled={isUpdating}
                         onClick={() => handleRoleChange(u.id, 'EVENT_CREATOR')}
-                        className="btn btn-xs bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white border-none rounded-xl font-bold shadow-md shadow-amber-500/25 gap-1.5 touch-active"
+                        className="btn btn-xs bg-[#101010] hover:bg-[#101010]/90 text-[#FDFCF8] border border-[#101010] rounded-xl font-bold shadow-md gap-1.5 touch-active"
                         title="Promote this user to Event Creator"
                       >
                         <Crown size={13} />

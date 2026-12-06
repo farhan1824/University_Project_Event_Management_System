@@ -31,8 +31,7 @@ export const authAPI = {
   getProfile: () => api.get('/auth/me'),
   login: (data) => api.post('/auth/login', data),
   updateProfile: (data) => api.put('/auth/profile', data),
-  updateUserRole: (userId, role) => api.put(`/auth/users/${userId}/role`, { role }),
-  resetDemoData: () => api.post('/auth/reset-demo-data')
+  updateUserRole: (userId, role) => api.put(`/auth/users/${userId}/role`, { role })
 };
 
 export const eventAPI = {

@@ -8,25 +8,23 @@ import AddDepartmentModal from '../../components/AddDepartmentModal';
 import CreateTaskModal from '../../components/CreateTaskModal';
 import UserRoleManagementModal from '../../components/UserRoleManagementModal';
 import CollaborationManagerModal from '../../components/CollaborationManagerModal';
-import { 
-  CheckCircle, 
+import {
+  CheckCircle,
   CheckCircle2,
-  Clock, 
-  AlertOctagon, 
-  AlertTriangle, 
-  TrendingUp, 
-  Plus, 
-  ShieldAlert, 
-  Layers, 
-  Users, 
-  MessageSquare, 
+  Clock,
+  AlertOctagon,
+  AlertTriangle,
+  TrendingUp,
+  Plus,
+  ShieldAlert,
+  Layers,
+  Users,
+  MessageSquare,
   Calendar,
   Activity,
   Sparkles,
   ShieldCheck,
-  CalendarPlus,
-  ArrowRight,
-  Archive
+  CalendarPlus
 } from 'lucide-react';
 
 export const EventCreatorDashboard = () => {
@@ -69,7 +67,7 @@ export const EventCreatorDashboard = () => {
       setCompletingEvent(true);
       const res = await eventAPI.complete(selectedEventId);
       if (res.data.success) {
-        refreshEventData();
+        if (refreshEventData) refreshEventData();
         setIsCompleteModalOpen(false);
       }
     } catch (err) {
@@ -84,28 +82,28 @@ export const EventCreatorDashboard = () => {
   if (!events || events.length === 0) {
     return (
       <div className="max-w-2xl mx-auto py-12 px-4 text-center space-y-6">
-        <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-primary to-secondary mx-auto flex items-center justify-center text-white text-4xl shadow-xl shadow-primary/25 animate-pulse-subtle">
+        <div className="w-20 h-20 rounded-3xl bg-[#101010] text-[#FDFCF8] mx-auto flex items-center justify-center text-4xl shadow-xl shadow-black/10 animate-pulse-subtle">
           🎪
         </div>
 
         <div className="space-y-2">
-          <span className="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-mono uppercase font-bold tracking-wider">
+          <span className="bg-[#101010]/10 text-[#101010] px-3 py-1 rounded-full text-xs font-mono uppercase font-bold tracking-wider border border-[#101010]/15">
             👑 Event Creator Command Center
           </span>
-          <h1 className="font-display font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">
+          <h1 className="font-display font-black text-3xl sm:text-4xl text-[#101010] tracking-tight">
             Welcome to EventOps!
           </h1>
-          <p className="text-sm text-slate-600 max-w-md mx-auto">
+          <p className="text-sm text-[#5C574E] max-w-md mx-auto">
             You are the primary organizer. Start by creating your first event, then configure departments and assign team leaders.
           </p>
         </div>
 
-        <div className="card-premium p-6 sm:p-8 space-y-5 text-left bg-white">
-          <h3 className="font-display font-bold text-base text-slate-900 flex items-center gap-2">
-            <Sparkles size={18} className="text-primary" /> Setup Workflow:
+        <div className="card-premium p-6 sm:p-8 space-y-5 text-left bg-[#FDFCF8] border border-[#E3DBCC] rounded-3xl shadow-sm">
+          <h3 className="font-display font-bold text-base text-[#101010] flex items-center gap-2">
+            <Sparkles size={18} className="text-[#101010]" /> Setup Workflow:
           </h3>
-          <ol className="steps steps-vertical sm:steps-horizontal w-full text-xs font-semibold">
-            <li className="step step-primary">Create Event</li>
+          <ol className="steps steps-vertical sm:steps-horizontal w-full text-xs font-semibold text-[#5C574E]">
+            <li className="step step-neutral">Create Event</li>
             <li className="step">Add Departments</li>
             <li className="step">Assign Leaders</li>
             <li className="step">Create Tasks</li>
@@ -114,13 +112,13 @@ export const EventCreatorDashboard = () => {
           <div className="pt-3 flex flex-col sm:flex-row gap-2.5">
             <button
               onClick={() => setIsEventModalOpen(true)}
-              className="btn bg-indigo-600 hover:bg-indigo-700 text-white flex-1 rounded-2xl font-bold shadow-md shadow-indigo-600/20 gap-2 border-none touch-active"
+              className="btn bg-[#101010] hover:bg-[#101010]/90 text-[#FDFCF8] flex-1 rounded-2xl font-bold shadow-md gap-2 border-none touch-active"
             >
               <CalendarPlus size={18} /> Create Your First Event
             </button>
             <button
               onClick={() => setIsRoleModalOpen(true)}
-              className="btn btn-outline border-slate-300 hover:bg-slate-50 text-slate-700 rounded-2xl font-semibold gap-2 touch-active"
+              className="btn btn-outline border-[#E3DBCC] hover:bg-[#F3F0E9] text-[#101010] rounded-2xl font-semibold gap-2 touch-active"
             >
               <ShieldCheck size={18} /> View Registered Users
             </button>
@@ -138,8 +136,8 @@ export const EventCreatorDashboard = () => {
   if (!currentEventData) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <span className="loading loading-spinner loading-lg text-primary"></span>
-        <p className="mt-3 text-sm text-slate-500">Loading operational command center...</p>
+        <span className="loading loading-spinner loading-lg text-[#101010]"></span>
+        <p className="mt-3 text-sm text-[#5C574E]">Loading operational command center...</p>
       </div>
     );
   }
@@ -152,25 +150,23 @@ export const EventCreatorDashboard = () => {
 
   return (
     <div className="space-y-6 pb-24 text-left">
-      
-      {/* 1. Header Banner & Action Bar */}
-      <div className="bg-gradient-to-br from-indigo-700 via-indigo-800 to-purple-900 text-white rounded-3xl p-5 sm:p-7 shadow-xl shadow-indigo-700/15 relative overflow-hidden">
-        <div className="absolute -right-8 -bottom-8 w-44 h-44 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
 
+      {/* 1. Header Banner & Action Bar - Solid Obsidian (No Gradient) */}
+      <div className="bg-[#101010] text-[#FDFCF8] rounded-3xl p-5 sm:p-7 shadow-xl shadow-black/10 border border-[#101010] relative overflow-hidden">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase text-white/95">
+              <span className="bg-[#FDFCF8]/10 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase text-[#FDFCF8]/90">
                 👑 Organizer Command
               </span>
               <HealthBadge status={health.healthStatus} label={health.healthLabel} size="md" />
             </div>
-            
-            <h1 className="font-display font-black text-2xl sm:text-3xl text-white tracking-tight">
+
+            <h1 className="font-display font-black text-2xl sm:text-3xl text-[#FDFCF8] tracking-tight">
               {event.name}
             </h1>
-            
-            <p className="text-xs sm:text-sm text-indigo-100/90 max-w-2xl leading-relaxed">
+
+            <p className="text-xs sm:text-sm text-[#FDFCF8]/80 max-w-2xl leading-relaxed">
               {event.description || 'Centralized operational visibility, department health, and critical issue escalation.'}
             </p>
           </div>
@@ -178,13 +174,13 @@ export const EventCreatorDashboard = () => {
           {/* Quick Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 pt-2 lg:pt-0">
             {event.status === 'COMPLETED' ? (
-              <span className="badge badge-sm bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-[11px] font-bold gap-1 py-2 px-2.5">
-                <CheckCircle2 size={13} className="text-emerald-300" /> Event Completed
+              <span className="badge badge-sm bg-[#FDFCF8]/10 text-[#FDFCF8] border border-[#FDFCF8]/30 text-[11px] font-bold gap-1 py-2 px-2.5">
+                <CheckCircle2 size={13} className="text-[#FDFCF8]" /> Event Completed
               </span>
             ) : (
               <button
                 onClick={() => setIsCompleteModalOpen(true)}
-                className="btn btn-sm bg-rose-600/80 hover:bg-rose-600 text-white border border-rose-400/30 rounded-xl font-bold gap-1.5 touch-active"
+                className="btn btn-sm bg-[#101010] hover:bg-[#101010]/80 text-[#FDFCF8] border border-[#FDFCF8]/40 rounded-xl font-bold gap-1.5 touch-active"
                 title="Mark Event as Completed & schedule 3-month auto-deletion"
               >
                 <CheckCircle2 size={15} /> Complete Event
@@ -192,32 +188,32 @@ export const EventCreatorDashboard = () => {
             )}
             <button
               onClick={() => setIsCollabModalOpen(true)}
-              className="btn btn-sm bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:from-emerald-600 hover:to-teal-700 rounded-xl font-bold shadow-md border-none gap-1.5 touch-active"
+              className="btn btn-sm bg-[#FDFCF8] text-[#101010] hover:bg-[#FDFCF8]/90 rounded-xl font-bold shadow-md border border-[#FDFCF8] gap-1.5 touch-active"
               title="Invite another Event Creator to share volunteers and co-manage this event"
             >
               <Users size={15} /> Volunteer Sharing & Collab
             </button>
             <button
               onClick={() => setIsRoleModalOpen(true)}
-              className="btn btn-sm bg-white text-indigo-900 hover:bg-slate-100 rounded-xl font-bold shadow-md border-none gap-1.5 touch-active"
+              className="btn btn-sm bg-[#FDFCF8] text-[#101010] hover:bg-[#FDFCF8]/90 rounded-xl font-bold shadow-md border border-[#FDFCF8] gap-1.5 touch-active"
             >
               <ShieldCheck size={15} /> Team & Roles
             </button>
             <button
               onClick={() => setIsTaskModalOpen(true)}
-              className="btn btn-sm bg-indigo-500/40 hover:bg-indigo-500/60 text-white border border-white/20 rounded-xl font-bold gap-1.5 touch-active"
+              className="btn btn-sm bg-[#E3DBCC] hover:bg-[#E3DBCC]/90 text-[#101010] rounded-xl font-bold gap-1.5 touch-active"
             >
               <Plus size={15} /> Add Task
             </button>
             <button
               onClick={() => setIsDeptModalOpen(true)}
-              className="btn btn-sm bg-indigo-500/30 hover:bg-indigo-500/50 text-white border border-white/15 rounded-xl font-medium gap-1.5 touch-active"
+              className="btn btn-sm bg-[#FDFCF8]/20 hover:bg-[#FDFCF8]/30 text-[#FDFCF8] border border-[#FDFCF8]/20 rounded-xl font-medium gap-1.5 touch-active"
             >
               <Layers size={15} /> Add Dept
             </button>
             <button
               onClick={() => setIsEventModalOpen(true)}
-              className="btn btn-sm btn-ghost text-white/80 hover:bg-white/10 rounded-xl font-medium gap-1.5 touch-active"
+              className="btn btn-sm btn-ghost text-[#FDFCF8]/80 hover:bg-[#FDFCF8]/10 rounded-xl font-medium gap-1.5 touch-active"
             >
               <Calendar size={15} /> New Event
             </button>
@@ -226,17 +222,17 @@ export const EventCreatorDashboard = () => {
 
         {/* 3-Month Data Retention Banner (Only shown when marked COMPLETED) */}
         {event.status === 'COMPLETED' && (
-          <div className="mt-4 p-3.5 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-100 flex items-start gap-3 relative z-10 shadow-lg">
-            <AlertTriangle size={18} className="text-amber-300 shrink-0 mt-0.5" />
+          <div className="mt-4 p-3.5 rounded-2xl bg-[#6E4A0C]/20 border border-[#6E4A0C]/40 text-[#FDFCF8] flex items-start gap-3 relative z-10 shadow-lg">
+            <AlertTriangle size={18} className="text-[#E3DBCC] shrink-0 mt-0.5" />
             <div className="text-xs space-y-0.5">
-              <p className="font-bold text-sm text-white flex items-center gap-2">
+              <p className="font-bold text-sm text-[#FDFCF8] flex items-center gap-2">
                 <span>Event Finalized & Completed</span>
-                <span className="badge badge-xs bg-amber-400 text-amber-950 font-bold">3-Month Retention</span>
+                <span className="badge badge-xs bg-[#E3DBCC] text-[#101010] font-bold">3-Month Retention</span>
               </p>
-              <p className="text-amber-100/90 leading-relaxed">
+              <p className="text-[#FDFCF8]/90 leading-relaxed">
                 This event has been marked as Completed. In accordance with data retention policies, all event tasks, proofs, chats, and records are scheduled for automatic permanent deletion on{' '}
-                <strong className="text-white underline">
-                  {event.scheduledDeletionAt 
+                <strong className="text-[#FDFCF8] underline">
+                  {event.scheduledDeletionAt
                     ? new Date(event.scheduledDeletionAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
                     : 'in 3 months'}
                 </strong>.
@@ -246,144 +242,140 @@ export const EventCreatorDashboard = () => {
         )}
 
         {/* Health Advisory Banner */}
-        <div className={`mt-5 p-3 rounded-2xl border text-xs flex items-center gap-2.5 relative z-10 ${
-          health.healthStatus === 'CRITICAL'
-            ? 'bg-rose-500/20 border-rose-400 text-rose-100 font-semibold'
-            : health.healthStatus === 'ATTENTION_NEEDED'
-              ? 'bg-amber-500/20 border-amber-300 text-amber-100 font-medium'
-              : 'bg-emerald-500/20 border-emerald-300 text-emerald-100 font-medium'
-        }`}>
+        <div className={`mt-5 p-3 rounded-2xl border text-xs flex items-center gap-2.5 relative z-10 ${health.healthStatus === 'CRITICAL'
+          ? 'bg-[#8F2D20]/20 border-[#8F2D20]/40 text-[#F2A99B] font-semibold'
+          : health.healthStatus === 'ATTENTION_NEEDED'
+            ? 'bg-[#6E4A0C]/20 border-[#6E4A0C]/40 text-[#E3DBCC] font-medium'
+            : 'bg-[#16a34a]/20 border-[#16a34a]/40 text-[#FDFCF8] font-medium'
+          }`}>
           {health.healthStatus === 'CRITICAL' ? <AlertOctagon size={18} className="shrink-0 animate-bounce" /> : <Sparkles size={18} className="shrink-0" />}
           <span>{health.healthMessage}</span>
         </div>
       </div>
 
-      {/* 2. Key Metrics Stats Cards */}
+      {/* 2. Key Metrics Stats Cards (Clean flat off-white cards with nude borders) */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-        
+
         {/* Overall Progress */}
-        <div className="card-premium p-4 flex flex-col justify-between">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Overall Progress</span>
+        <div className="card-premium p-4 flex flex-col justify-between bg-[#FDFCF8] border border-[#E3DBCC] rounded-2xl">
+          <span className="text-[11px] font-bold text-[#5C574E] uppercase tracking-wider">Overall Progress</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-2xl sm:text-3xl font-black font-display text-indigo-600">{health.overallProgress}%</span>
-            <TrendingUp size={20} className="text-indigo-400" />
+            <span className="text-2xl sm:text-3xl font-black font-display text-[#101010]">{health.overallProgress}%</span>
+            <TrendingUp size={20} className="text-[#5C574E]" />
           </div>
-          <progress className="progress progress-primary w-full h-1.5 mt-2 bg-slate-100" value={health.overallProgress} max="100"></progress>
+          <progress className="progress progress-neutral w-full h-1.5 mt-2 bg-[#E3DBCC]/40" value={health.overallProgress} max="100"></progress>
         </div>
 
         {/* Completed */}
-        <div className="card-premium p-4 flex flex-col justify-between">
-          <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Completed</span>
+        <div className="card-premium p-4 flex flex-col justify-between bg-[#FDFCF8] border border-[#E3DBCC] rounded-2xl">
+          <span className="text-[11px] font-bold text-[#16a34a] uppercase tracking-wider">Completed</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-2xl sm:text-3xl font-black font-display text-emerald-600">{stats.completed || 0}</span>
-            <CheckCircle size={20} className="text-emerald-400" />
+            <span className="text-2xl sm:text-3xl font-black font-display text-[#16a34a]">{stats.completed || 0}</span>
+            <CheckCircle size={20} className="text-[#16a34a]" />
           </div>
-          <span className="text-[10px] text-slate-400">of {stats.total || 0} total tasks</span>
+          <span className="text-[10px] text-[#5C574E]">of {stats.total || 0} total tasks</span>
         </div>
 
         {/* In Progress */}
-        <div className="card-premium p-4 flex flex-col justify-between">
-          <span className="text-[11px] font-bold text-sky-600 uppercase tracking-wider">In Progress</span>
+        <div className="card-premium p-4 flex flex-col justify-between bg-[#FDFCF8] border border-[#E3DBCC] rounded-2xl">
+          <span className="text-[11px] font-bold text-[#101010] uppercase tracking-wider">In Progress</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-2xl sm:text-3xl font-black font-display text-sky-600">{stats.inProgress || 0}</span>
-            <Clock size={20} className="text-sky-400" />
+            <span className="text-2xl sm:text-3xl font-black font-display text-[#101010]">{stats.inProgress || 0}</span>
+            <Clock size={20} className="text-[#5C574E]" />
           </div>
-          <span className="text-[10px] text-slate-400">actively working</span>
+          <span className="text-[10px] text-[#5C574E]">actively working</span>
         </div>
 
         {/* Overdue */}
-        <div className={`card-premium p-4 flex flex-col justify-between ${
-          (stats.overdue || 0) > 0 ? 'bg-amber-50/50 border-amber-200' : ''
-        }`}>
-          <span className="text-[11px] font-bold text-amber-600 uppercase tracking-wider">Overdue</span>
+        <div className={`card-premium p-4 flex flex-col justify-between bg-[#FDFCF8] rounded-2xl border ${(stats.overdue || 0) > 0 ? 'border-[#6E4A0C] bg-[#F3F0E9]' : 'border-[#E3DBCC]'
+          }`}>
+          <span className="text-[11px] font-bold text-[#6E4A0C] uppercase tracking-wider">Overdue</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-2xl sm:text-3xl font-black font-display text-amber-600">{stats.overdue || 0}</span>
-            <AlertTriangle size={20} className="text-amber-400" />
+            <span className="text-2xl sm:text-3xl font-black font-display text-[#6E4A0C]">{stats.overdue || 0}</span>
+            <AlertTriangle size={20} className="text-[#6E4A0C]" />
           </div>
-          <span className="text-[10px] text-slate-400">past target deadline</span>
+          <span className="text-[10px] text-[#5C574E]">past target deadline</span>
         </div>
 
         {/* Blocked */}
-        <div className={`card-premium p-4 flex flex-col justify-between ${
-          (stats.blocked || 0) > 0 ? 'bg-rose-50/60 border-rose-300 glow-critical' : ''
-        }`}>
-          <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider">Blocked</span>
+        <div className={`card-premium p-4 flex flex-col justify-between bg-[#FDFCF8] rounded-2xl border ${(stats.blocked || 0) > 0 ? 'border-[#8F2D20] bg-[#F3F0E9]' : 'border-[#E3DBCC]'
+          }`}>
+          <span className="text-[11px] font-bold text-[#8F2D20] uppercase tracking-wider">Blocked</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-2xl sm:text-3xl font-black font-display text-rose-600">{stats.blocked || 0}</span>
-            <AlertOctagon size={20} className="text-rose-500" />
+            <span className="text-2xl sm:text-3xl font-black font-display text-[#8F2D20]">{stats.blocked || 0}</span>
+            <AlertOctagon size={20} className="text-[#8F2D20]" />
           </div>
-          <span className="text-[10px] text-slate-400">stopped by problems</span>
+          <span className="text-[10px] text-[#5C574E]">stopped by problems</span>
         </div>
 
         {/* Escalated Issues */}
-        <div className={`card-premium p-4 flex flex-col justify-between ${
-          criticalIssues.length > 0 ? 'bg-rose-50 border-rose-300 glow-critical' : ''
-        }`}>
-          <span className="text-[11px] font-bold text-rose-700 uppercase tracking-wider">Escalated</span>
+        <div className={`card-premium p-4 flex flex-col justify-between bg-[#FDFCF8] rounded-2xl border ${criticalIssues.length > 0 ? 'border-[#8F2D20] bg-[#F3F0E9]' : 'border-[#E3DBCC]'
+          }`}>
+          <span className="text-[11px] font-bold text-[#8F2D20] uppercase tracking-wider">Escalated</span>
           <div className="flex items-baseline justify-between mt-2">
-            <span className="text-2xl sm:text-3xl font-black font-display text-rose-600">{criticalIssues.length}</span>
-            <ShieldAlert size={20} className="text-rose-600" />
+            <span className="text-2xl sm:text-3xl font-black font-display text-[#8F2D20]">{criticalIssues.length}</span>
+            <ShieldAlert size={20} className="text-[#8F2D20]" />
           </div>
-          <span className="text-[10px] text-slate-400">requires creator sign-off</span>
+          <span className="text-[10px] text-[#5C574E]">requires creator sign-off</span>
         </div>
 
       </div>
 
       {/* 3. Main Dashboard Grid: Critical Issues + Department Progress */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Left 2 Cols: Department Progress Matrix & Critical Escalations */}
         <div className="lg:col-span-2 space-y-6">
-          
+
           {/* Critical Escalated Issues Hub */}
-          <div className="card-premium p-5 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+          <div className="card-premium p-5 sm:p-6 space-y-4 bg-[#FDFCF8] border border-[#E3DBCC] rounded-3xl">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[#E3DBCC]">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100">
+                <div className="p-2 rounded-2xl bg-[#8F2D20]/10 text-[#8F2D20] border border-[#8F2D20]/20">
                   <ShieldAlert size={20} />
                 </div>
                 <div>
-                  <h2 className="font-display font-bold text-base sm:text-lg text-slate-900">
+                  <h2 className="font-display font-bold text-base sm:text-lg text-[#101010]">
                     Critical Issues & Escalation Hub
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#5C574E]">
                     Unresolved problems escalated from Team Leaders requiring organizer guidance
                   </p>
                 </div>
               </div>
-              <span className={`badge ${criticalIssues.length > 0 ? 'badge-error text-white font-bold animate-pulse' : 'badge-ghost text-xs'}`}>
+              <span className={`badge ${criticalIssues.length > 0 ? 'bg-[#8F2D20] text-[#FDFCF8] font-bold' : 'badge-ghost text-xs text-[#5C574E]'}`}>
                 {criticalIssues.length} Active
               </span>
             </div>
 
             <div className="space-y-3">
               {criticalIssues.length === 0 ? (
-                <div className="text-center py-8 bg-slate-50/50 rounded-2xl border border-dashed border-slate-200">
-                  <CheckCircle size={32} className="mx-auto text-emerald-500 mb-2" />
-                  <p className="text-sm font-bold text-slate-800">No Unresolved Critical Issues</p>
-                  <p className="text-xs text-slate-500 mt-0.5">All department tasks are progressing without escalations.</p>
+                <div className="text-center py-8 bg-[#F3F0E9] rounded-2xl border border-dashed border-[#E3DBCC]">
+                  <CheckCircle size={32} className="mx-auto text-[#16a34a] mb-2" />
+                  <p className="text-sm font-bold text-[#101010]">No Unresolved Critical Issues</p>
+                  <p className="text-xs text-[#5C574E] mt-0.5">All department tasks are progressing without escalations.</p>
                 </div>
               ) : (
                 criticalIssues.map((issue) => (
                   <div
                     key={issue.id}
-                    className="p-4 rounded-2xl bg-rose-50/40 border border-rose-200 hover:border-rose-300 transition-all shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="p-4 rounded-2xl bg-[#F3F0E9] border border-[#E3DBCC] hover:border-[#101010]/30 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="badge badge-error badge-sm text-white font-bold">🔴 ESCALATED</span>
-                        <span className="badge badge-sm bg-white text-slate-700 border border-slate-200 font-semibold">{issue.category}</span>
-                        <span className="text-xs text-slate-500">
-                          Dept: <strong className="text-indigo-600">{issue.departmentName || 'Department'}</strong>
+                        <span className="badge badge-sm bg-[#8F2D20] text-[#FDFCF8] font-bold">🔴 ESCALATED</span>
+                        <span className="badge badge-sm bg-[#FDFCF8] text-[#101010] border border-[#E3DBCC] font-semibold">{issue.category}</span>
+                        <span className="text-xs text-[#5C574E]">
+                          Dept: <strong className="text-[#101010]">{issue.departmentName || 'Department'}</strong>
                         </span>
                       </div>
-                      <h3 className="font-bold text-sm text-slate-900 mt-1">{issue.title}</h3>
-                      <p className="text-xs text-slate-600 line-clamp-1">{issue.description}</p>
+                      <h3 className="font-bold text-sm text-[#101010] mt-1">{issue.title}</h3>
+                      <p className="text-xs text-[#5C574E] line-clamp-1">{issue.description}</p>
                     </div>
 
                     <button
                       onClick={() => openIssueChat(issue.id)}
-                      className="btn btn-sm bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl gap-1.5 shrink-0 shadow-sm border-none touch-active"
+                      className="btn btn-sm bg-[#101010] hover:bg-[#101010]/80 text-[#FDFCF8] font-bold rounded-xl gap-1.5 shrink-0 border-none touch-active"
                     >
                       <MessageSquare size={15} />
                       Open Escalation Chat
@@ -395,17 +387,17 @@ export const EventCreatorDashboard = () => {
           </div>
 
           {/* Department Progress Overview */}
-          <div className="card-premium p-5 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+          <div className="card-premium p-5 sm:p-6 space-y-4 bg-[#FDFCF8] border border-[#E3DBCC] rounded-3xl">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[#E3DBCC]">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100">
+                <div className="p-2 rounded-2xl bg-[#101010]/5 text-[#101010] border border-[#101010]/10">
                   <Layers size={20} />
                 </div>
                 <div>
-                  <h2 className="font-display font-bold text-base sm:text-lg text-slate-900">
+                  <h2 className="font-display font-bold text-base sm:text-lg text-[#101010]">
                     Department Progress & Operations
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#5C574E]">
                     Live operational progress across all event departments
                   </p>
                 </div>
@@ -413,11 +405,11 @@ export const EventCreatorDashboard = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setIsDeptModalOpen(true)}
-                  className="btn btn-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl font-bold gap-1 shadow-xs"
+                  className="btn btn-xs bg-[#FDFCF8] hover:bg-[#F3F0E9] text-[#101010] border border-[#E3DBCC] rounded-xl font-bold gap-1 shadow-xs"
                 >
                   <Plus size={13} /> Add Dept
                 </button>
-                <span className="text-xs font-mono text-slate-500 font-bold">
+                <span className="text-xs font-mono text-[#5C574E] font-bold">
                   {departmentStats.length} Depts
                 </span>
               </div>
@@ -425,13 +417,13 @@ export const EventCreatorDashboard = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {departmentStats.length === 0 ? (
-                <div className="sm:col-span-2 text-center py-8 bg-slate-50/50 rounded-2xl border border-dashed border-slate-200 space-y-2 p-4">
-                  <Layers size={32} className="mx-auto text-slate-300" />
-                  <p className="text-sm font-bold text-slate-700">No Departments Configured</p>
-                  <p className="text-xs text-slate-500">Click "Add Department" to create your operational teams.</p>
+                <div className="sm:col-span-2 text-center py-8 bg-[#F3F0E9] rounded-2xl border border-dashed border-[#E3DBCC] space-y-2 p-4">
+                  <Layers size={32} className="mx-auto text-[#5C574E]/40" />
+                  <p className="text-sm font-bold text-[#101010]">No Departments Configured</p>
+                  <p className="text-xs text-[#5C574E]">Click "Add Department" to create your operational teams.</p>
                   <button
                     onClick={() => setIsDeptModalOpen(true)}
-                    className="btn btn-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold mt-1 border-none shadow-xs"
+                    className="btn btn-xs bg-[#101010] hover:bg-[#101010]/90 text-[#FDFCF8] rounded-xl font-bold mt-1 border-none shadow-xs"
                   >
                     + Create Department
                   </button>
@@ -440,30 +432,30 @@ export const EventCreatorDashboard = () => {
                 departmentStats.map((dept) => (
                   <div
                     key={dept.id}
-                    className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200 hover:border-slate-300 transition-all space-y-3 shadow-xs"
+                    className="p-4 rounded-2xl bg-[#F3F0E9] border border-[#E3DBCC] hover:border-[#101010]/20 transition-all space-y-3 shadow-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: dept.colorCode || '#4f46e5' }}></span>
-                          <h3 className="font-bold text-sm text-slate-900">{dept.name}</h3>
+                          <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: dept.colorCode || '#101010' }}></span>
+                          <h3 className="font-bold text-sm text-[#101010]">{dept.name}</h3>
                         </div>
-                        <span className="text-[11px] text-slate-500 block mt-0.5">
-                          Leader: <strong className="text-slate-800 font-semibold">{dept.leader ? dept.leader.name : 'Unassigned'}</strong>
+                        <span className="text-[11px] text-[#5C574E] block mt-0.5">
+                          Leader: <strong className="text-[#101010] font-semibold">{dept.leader ? dept.leader.name : 'Unassigned'}</strong>
                         </span>
                       </div>
-                      <span className="text-lg font-black font-display text-indigo-600">{dept.progress}%</span>
+                      <span className="text-lg font-black font-display text-[#101010]">{dept.progress}%</span>
                     </div>
 
                     <progress
-                      className="progress progress-primary w-full h-2 bg-slate-200"
+                      className="progress progress-neutral w-full h-2 bg-[#E3DBCC]"
                       value={dept.progress}
                       max="100"
                     ></progress>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-200">
+                    <div className="flex items-center justify-between text-[11px] text-[#5C574E] pt-1 border-t border-[#E3DBCC]">
                       <span className="flex items-center gap-1 font-medium">
-                        <CheckCircle size={12} className="text-emerald-600" />
+                        <CheckCircle size={12} className="text-[#16a34a]" />
                         {dept.completedTasks}/{dept.totalTasks} Tasks
                       </span>
                       <span className="flex items-center gap-1 font-medium">
@@ -471,7 +463,7 @@ export const EventCreatorDashboard = () => {
                         {dept.membersCount} Workers
                       </span>
                       {dept.openIssuesCount > 0 && (
-                        <span className="badge badge-xs badge-error text-white font-bold">
+                        <span className="badge badge-xs bg-[#8F2D20] text-[#FDFCF8] font-bold">
                           {dept.openIssuesCount} Issues
                         </span>
                       )}
@@ -486,31 +478,31 @@ export const EventCreatorDashboard = () => {
 
         {/* Right 1 Col: Upcoming Deadlines & Real-time Activity Stream */}
         <div className="space-y-6">
-          
+
           {/* Upcoming Deadlines */}
-          <div className="card-premium p-5 space-y-4">
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+          <div className="card-premium p-5 space-y-4 bg-[#FDFCF8] border border-[#E3DBCC] rounded-3xl">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[#E3DBCC]">
               <div className="flex items-center gap-2">
-                <Clock size={18} className="text-amber-500" />
-                <h3 className="font-display font-bold text-base text-slate-900">Upcoming Deadlines</h3>
+                <Clock size={18} className="text-[#6E4A0C]" />
+                <h3 className="font-display font-bold text-base text-[#101010]">Upcoming Deadlines</h3>
               </div>
             </div>
 
             <div className="space-y-2.5">
               {upcomingDeadlines.length === 0 ? (
-                <p className="text-xs text-slate-400 py-6 text-center">No active upcoming deadlines.</p>
+                <p className="text-xs text-[#5C574E] py-6 text-center">No active upcoming deadlines.</p>
               ) : (
                 upcomingDeadlines.map((item) => (
-                  <div key={item.id} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+                  <div key={item.id} className="p-2.5 rounded-xl bg-[#F3F0E9] border border-[#E3DBCC] text-xs space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-slate-800 truncate max-w-[160px]">{item.title}</span>
-                      <span className={`badge badge-xs ${item.status === 'OVERDUE' ? 'badge-warning font-bold text-slate-900' : 'badge-ghost text-slate-600'}`}>
+                      <span className="font-bold text-[#101010] truncate max-w-[160px]">{item.title}</span>
+                      <span className={`badge badge-xs ${item.status === 'OVERDUE' ? 'bg-[#6E4A0C] text-[#FDFCF8] font-bold' : 'badge-ghost text-[#5C574E]'}`}>
                         {item.status}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="flex items-center justify-between text-[11px] text-[#5C574E]">
                       <span>{item.departmentName}</span>
-                      <span className="font-mono text-amber-600 font-bold">
+                      <span className="font-mono text-[#6E4A0C] font-bold">
                         {new Date(item.deadline).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
@@ -521,29 +513,29 @@ export const EventCreatorDashboard = () => {
           </div>
 
           {/* Operational Activity Stream */}
-          <div className="card-premium p-5 space-y-4">
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+          <div className="card-premium p-5 space-y-4 bg-[#FDFCF8] border border-[#E3DBCC] rounded-3xl">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[#E3DBCC]">
               <div className="flex items-center gap-2">
-                <Activity size={18} className="text-indigo-600" />
-                <h3 className="font-display font-bold text-base text-slate-900">Live Activity Log</h3>
+                <Activity size={18} className="text-[#101010]" />
+                <h3 className="font-display font-bold text-base text-[#101010]">Live Activity Log</h3>
               </div>
             </div>
 
             <div className="space-y-3">
               {activities.length === 0 ? (
-                <p className="text-xs text-slate-400 py-6 text-center">No activity recorded yet.</p>
+                <p className="text-xs text-[#5C574E] py-6 text-center">No activity recorded yet.</p>
               ) : (
                 activities.map((act) => (
                   <div key={act.id} className="flex items-start gap-2.5 text-xs">
-                    <div className="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0"></div>
+                    <div className="w-2 h-2 rounded-full bg-[#101010] mt-1.5 shrink-0"></div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-slate-900 truncate">{act.userName}</span>
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="font-bold text-[#101010] truncate">{act.userName}</span>
+                        <span className="text-[10px] text-[#5C574E] font-mono">
                           {new Date(act.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
-                      <p className="text-slate-600 mt-0.5 leading-tight">{act.details}</p>
+                      <p className="text-[#5C574E] mt-0.5 leading-tight">{act.details}</p>
                     </div>
                   </div>
                 ))
@@ -562,31 +554,31 @@ export const EventCreatorDashboard = () => {
       <UserRoleManagementModal isOpen={isRoleModalOpen} onClose={() => setIsRoleModalOpen(false)} />
       <CollaborationManagerModal isOpen={isCollabModalOpen} onClose={() => setIsCollabModalOpen(false)} />
 
-      {/* Complete Event Confirmation Modal (Enforces 3-month automatic data deletion policy) */}
+      {/* Complete Event Confirmation Modal */}
       {isCompleteModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-md shadow-2xl p-6 text-left animate-in zoom-in-95 duration-150">
-            <div className="flex items-center gap-3 text-rose-600 mb-3">
-              <div className="p-3 bg-rose-50 text-rose-600 rounded-2xl border border-rose-100 shrink-0">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="bg-[#FDFCF8] border border-[#E3DBCC] rounded-3xl w-full max-w-md shadow-2xl p-6 text-left animate-in zoom-in-95 duration-150">
+            <div className="flex items-center gap-3 text-[#8F2D20] mb-3">
+              <div className="p-3 bg-[#8F2D20]/10 text-[#8F2D20] rounded-2xl border border-[#8F2D20]/20 shrink-0">
                 <AlertTriangle size={24} />
               </div>
               <div>
-                <h3 className="font-display font-extrabold text-lg text-slate-900">
+                <h3 className="font-display font-extrabold text-lg text-[#101010]">
                   Mark Event as Completed?
                 </h3>
-                <p className="text-xs text-slate-500">Finalize operations & initiate retention schedule</p>
+                <p className="text-xs text-[#5C574E]">Finalize operations & initiate retention schedule</p>
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-700 space-y-2 mb-5">
-              <p className="font-bold text-slate-900">⚠️ Automated Data Deletion Policy:</p>
+            <div className="p-4 bg-[#F3F0E9] rounded-2xl border border-[#E3DBCC] text-xs text-[#5C574E] space-y-2 mb-5">
+              <p className="font-bold text-[#101010]">⚠️ Automated Data Deletion Policy:</p>
               <p>
                 Marking this event as <strong>Completed</strong> finalizes all active operations and team tasks.
               </p>
-              <p className="text-rose-600 font-semibold leading-relaxed">
+              <p className="text-[#8F2D20] font-semibold leading-relaxed">
                 In accordance with system policy, all associated records (tasks, photo proofs, issues, chat threads, departments, and logs) will be automatically and permanently deleted in 3 months (90 days).
               </p>
-              <p className="text-slate-500 italic">
+              <p className="text-[#5C574E] italic">
                 No data is deleted and no countdown runs until you confirm this action.
               </p>
             </div>
@@ -596,7 +588,7 @@ export const EventCreatorDashboard = () => {
                 type="button"
                 disabled={completingEvent}
                 onClick={() => setIsCompleteModalOpen(false)}
-                className="btn btn-sm btn-ghost rounded-xl text-slate-600"
+                className="btn btn-sm btn-ghost rounded-xl text-[#5C574E]"
               >
                 Cancel
               </button>
@@ -604,7 +596,7 @@ export const EventCreatorDashboard = () => {
                 type="button"
                 disabled={completingEvent}
                 onClick={handleCompleteEvent}
-                className="btn btn-sm bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow-md shadow-rose-600/20 gap-1.5 border-none"
+                className="btn btn-sm bg-[#8F2D20] hover:bg-[#8F2D20]/90 text-[#FDFCF8] rounded-xl font-bold shadow-md gap-1.5 border-none"
               >
                 {completingEvent ? (
                   <span className="loading loading-spinner loading-xs"></span>

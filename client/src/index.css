@@ -4,54 +4,45 @@
 
 @layer base {
   body {
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #FDFCF8;
+    color: #101010;
     -webkit-tap-highlight-color: transparent;
   }
 }
 
-/* Premium Light Glassmorphism & Surface Tokens */
+/* Antigravity Minimalist Spatial Surfaces (Off White #FDFCF8 + Obsidian #101010) */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(253, 252, 248, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  border: 1px solid rgba(16, 16, 16, 0.12);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border: 1px solid #e2e8f0;
+  background: #FDFCF8;
+  border: 1px solid rgba(16, 16, 16, 0.12);
 }
 
 .card-premium {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: #FDFCF8;
+  border: 1px solid rgba(16, 16, 16, 0.14);
   border-radius: 1.25rem;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px -2px rgba(16, 16, 16, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-premium:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.08);
+  border-color: #101010;
+  box-shadow: 0 16px 36px -4px rgba(16, 16, 16, 0.08);
+  transform: translateY(-2px);
 }
 
-/* Subtle Glows for Light Mode */
-.glow-critical {
-  box-shadow: 0 0 25px -4px rgba(239, 68, 68, 0.25);
-}
-
-.glow-primary {
-  box-shadow: 0 0 25px -4px rgba(79, 70, 229, 0.22);
-}
-
-.glow-success {
-  box-shadow: 0 0 25px -4px rgba(16, 185, 129, 0.25);
-}
-
+/* Crisp Spatial Shadows - High-Contrast Monochromatic (No Gradients) */
+.glow-critical,
+.glow-primary,
+.glow-success,
 .glow-warning {
-  box-shadow: 0 0 25px -4px rgba(245, 158, 11, 0.25);
+  box-shadow: 0 8px 24px -2px rgba(16, 16, 16, 0.08);
 }
 
 /* Mobile Safe-Area Utilities */
@@ -65,35 +56,47 @@
 
 /* Touch feedback */
 .touch-active {
-  transition: transform 0.1s ease, opacity 0.1s ease;
-}
-.touch-active:active {
-  transform: scale(0.97);
+  transition: transform 0.12s ease, opacity 0.12s ease;
 }
 
-/* Custom Scrollbars for Clean Light Theme */
+.touch-active:active {
+  transform: scale(0.98);
+}
+
+/* Custom Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #FDFCF8;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgba(16, 16, 16, 0.2);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #101010;
 }
 
 /* Smooth Pulse Animation */
 @keyframes pulse-subtle {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.88; transform: scale(1.015); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.88;
+    transform: scale(1.015);
+  }
 }
 
 .animate-pulse-subtle {
   animation: pulse-subtle 2.5s infinite ease-in-out;
 }
-

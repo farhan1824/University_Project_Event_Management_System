@@ -123,32 +123,32 @@ export const LoginView = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#FDFCF8] flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="w-14 h-14 rounded-3xl bg-gradient-to-tr from-primary to-secondary mx-auto flex items-center justify-center text-white font-black text-2xl shadow-xl shadow-primary/25 mb-3">
+          <div className="w-14 h-14 rounded-3xl bg-[#101010] mx-auto flex items-center justify-center text-[#FDFCF8] font-black text-2xl shadow-xl shadow-black/10 mb-3">
             ⚡
           </div>
-          <h1 className="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
-            Event<span className="text-primary">Ops</span>
+          <h1 className="font-display font-black text-2xl sm:text-3xl text-[#101010] tracking-tight">
+            EventOps
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-[#101010]/60 mt-1">
             Real-time Event Operations & Escalation Platform
           </p>
         </div>
 
         {/* Auth Card */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 space-y-5">
+        <div className="bg-[#FDFCF8] border border-[#101010]/15 rounded-3xl p-6 sm:p-8 shadow-spatial space-y-5">
           
           {/* Toggle Sign In / Sign Up */}
-          <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+          <div className="flex bg-[#101010]/5 p-1 rounded-2xl border border-[#101010]/10">
             <button
               type="button"
               onClick={() => { setIsRegister(false); setError(null); setSuccessMessage(null); }}
               className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all ${
-                !isRegister ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                !isRegister ? 'bg-[#101010] text-[#FDFCF8] shadow-xs' : 'text-[#101010]/60 hover:text-[#101010]'
               }`}
             >
               Sign In
@@ -157,7 +157,7 @@ export const LoginView = () => {
               type="button"
               onClick={() => { setIsRegister(true); setError(null); setSuccessMessage(null); }}
               className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all ${
-                isRegister ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                isRegister ? 'bg-[#101010] text-[#FDFCF8] shadow-xs' : 'text-[#101010]/60 hover:text-[#101010]'
               }`}
             >
               Create Account
@@ -165,15 +165,15 @@ export const LoginView = () => {
           </div>
 
           {error && (
-            <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-semibold flex items-center gap-2 animate-in fade-in">
-              <AlertCircle size={16} className="shrink-0 text-rose-600" />
+            <div className="p-3 rounded-2xl bg-[#101010]/5 border border-[#101010]/20 text-xs text-[#101010] font-semibold flex items-center gap-2 animate-in fade-in">
+              <AlertCircle size={16} className="shrink-0 text-[#101010]" />
               <span>{error}</span>
             </div>
           )}
 
           {successMessage && (
-            <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-semibold flex items-center gap-2 animate-in fade-in">
-              <CheckCircle2 size={16} className="shrink-0 text-emerald-600" />
+            <div className="p-3 rounded-2xl bg-[#101010]/5 border border-[#101010]/20 text-xs text-[#101010] font-semibold flex items-center gap-2 animate-in fade-in">
+              <CheckCircle2 size={16} className="shrink-0 text-[#101010]" />
               <span>{successMessage}</span>
             </div>
           )}
@@ -183,8 +183,8 @@ export const LoginView = () => {
             {isRegister && (
               <>
                 <div>
-                  <label className="label-text text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
-                    <User size={13} className="text-primary" /> Full Name
+                  <label className="label-text text-xs font-bold text-[#101010] mb-1 flex items-center gap-1">
+                    <User size={13} className="text-[#101010]" /> Full Name
                   </label>
                   <input
                     type="text"
@@ -192,28 +192,28 @@ export const LoginView = () => {
                     placeholder="e.g. John Doe"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="input input-sm input-bordered w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 focus:border-primary text-slate-900"
+                    className="input input-sm input-bordered w-full bg-[#FDFCF8] focus:bg-[#FDFCF8] rounded-xl border-[#101010]/20 focus:border-[#101010] text-[#101010]"
                   />
                 </div>
 
                 <div>
-                  <label className="label-text text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
-                    <Phone size={13} className="text-primary" /> Phone Number (Optional)
+                  <label className="label-text text-xs font-bold text-[#101010] mb-1 flex items-center gap-1">
+                    <Phone size={13} className="text-[#101010]" /> Phone Number (Optional)
                   </label>
                   <input
                     type="tel"
                     placeholder="+880 1700-000000"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="input input-sm input-bordered w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 focus:border-primary font-mono text-slate-900"
+                    className="input input-sm input-bordered w-full bg-[#FDFCF8] focus:bg-[#FDFCF8] rounded-xl border-[#101010]/20 focus:border-[#101010] font-mono text-[#101010]"
                   />
                 </div>
               </>
             )}
 
             <div>
-              <label className="label-text text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
-                <Mail size={13} className="text-primary" /> Email Address
+              <label className="label-text text-xs font-bold text-[#101010] mb-1 flex items-center gap-1">
+                <Mail size={13} className="text-[#101010]" /> Email Address
               </label>
               <input
                 type="email"
@@ -221,13 +221,13 @@ export const LoginView = () => {
                 placeholder="your.email@events.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="input input-sm input-bordered w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 focus:border-primary text-slate-900"
+                className="input input-sm input-bordered w-full bg-[#FDFCF8] focus:bg-[#FDFCF8] rounded-xl border-[#101010]/20 focus:border-[#101010] text-[#101010]"
               />
             </div>
 
             <div>
-              <label className="label-text text-xs font-bold text-slate-700 mb-1 flex items-center gap-1">
-                <Lock size={13} className="text-primary" /> Password
+              <label className="label-text text-xs font-bold text-[#101010] mb-1 flex items-center gap-1">
+                <Lock size={13} className="text-[#101010]" /> Password
               </label>
               <input
                 type="password"
@@ -235,17 +235,17 @@ export const LoginView = () => {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="input input-sm input-bordered w-full bg-slate-50 focus:bg-white rounded-xl border-slate-200 focus:border-primary text-slate-900"
+                className="input input-sm input-bordered w-full bg-[#FDFCF8] focus:bg-[#FDFCF8] rounded-xl border-[#101010]/20 focus:border-[#101010] text-[#101010]"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="btn btn-sm bg-indigo-600 hover:bg-indigo-700 text-white w-full rounded-xl font-bold mt-2 shadow-md shadow-indigo-600/20 gap-1.5 border-none touch-active"
+              className="btn btn-sm bg-[#101010] hover:bg-[#101010]/90 text-[#FDFCF8] w-full rounded-xl font-bold mt-2 shadow-md gap-1.5 border-none touch-active"
             >
               {loading ? (
-                <span className="loading loading-spinner loading-xs"></span>
+                <span className="loading loading-spinner loading-xs text-[#FDFCF8]"></span>
               ) : isRegister ? (
                 <>
                   <UserPlus size={15} /> Register Account
@@ -259,7 +259,7 @@ export const LoginView = () => {
           </form>
 
           {/* Divider */}
-          <div className="divider text-[10px] text-slate-400 uppercase tracking-widest my-2">
+          <div className="divider text-[10px] text-[#101010]/40 uppercase tracking-widest my-2">
             Or continue with
           </div>
 
@@ -268,7 +268,7 @@ export const LoginView = () => {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={loading}
-            className="btn btn-sm bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 w-full rounded-xl gap-2 text-xs normal-case shadow-xs touch-active font-semibold"
+            className="btn btn-sm bg-[#FDFCF8] hover:bg-[#101010]/5 border border-[#101010]/20 text-[#101010] w-full rounded-xl gap-2 text-xs normal-case shadow-xs touch-active font-semibold"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path

@@ -96,16 +96,15 @@ export const CollaborationRequestModal = () => {
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
       <div className="bg-base-100 border border-primary/30 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden text-left animate-in zoom-in-95 duration-200">
         
-        {/* Top Banner */}
-        <div className="bg-gradient-to-r from-primary to-indigo-600 p-6 text-white text-center relative overflow-hidden">
-          <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
-          <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md mx-auto flex items-center justify-center mb-3 shadow-inner">
-            <Users size={28} className="text-white" />
+        {/* Top Banner - Solid Obsidian (No Gradient) */}
+        <div className="bg-[#101010] p-6 text-[#FDFCF8] text-center relative overflow-hidden border-b border-[#101010]">
+          <div className="w-14 h-14 rounded-2xl bg-[#FDFCF8]/10 mx-auto flex items-center justify-center mb-3 shadow-inner">
+            <Users size={28} className="text-[#FDFCF8]" />
           </div>
-          <h2 className="text-xl font-display font-extrabold tracking-tight">
+          <h2 className="text-xl font-display font-black tracking-tight text-[#FDFCF8]">
             🤝 Collaboration & Volunteer Sharing
           </h2>
-          <p className="text-xs text-white/80 mt-1 max-w-sm mx-auto">
+          <p className="text-xs text-[#FDFCF8]/80 mt-1 max-w-sm mx-auto">
             Another Event Creator has invited you to co-manage an event and share volunteer resources.
           </p>
         </div>

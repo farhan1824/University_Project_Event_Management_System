@@ -20,14 +20,14 @@ export function App() {
   // Loading state
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-2xl animate-bounce shadow-xl shadow-indigo-600/25">
+      <div className="min-h-screen bg-[#FDFCF8] flex flex-col items-center justify-center p-4">
+        <div className="w-12 h-12 rounded-2xl bg-[#101010] flex items-center justify-center text-[#FDFCF8] font-bold text-2xl animate-bounce shadow-xl shadow-black/10">
           ⚡
         </div>
-        <h2 className="font-display font-black text-xl text-slate-900 mt-4 tracking-tight">
-          Event<span className="text-primary">Ops</span> Command
+        <h2 className="font-display font-black text-xl text-[#101010] mt-4 tracking-tight">
+          Event<span className="text-[#101010] underline decoration-1 underline-offset-4">Ops</span> Command
         </h2>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs text-[#101010]/60 mt-1">
           Authenticating secure operational session...
         </p>
       </div>
@@ -40,7 +40,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#FDFCF8] text-[#101010]">
       {/* Top Navigation & Live Event Controls */}
       <Navbar />
 
@@ -62,9 +62,9 @@ export function App() {
       <CollaborationRequestModal />
 
       {/* Mobile Bottom Navigation Dock (Thumb-friendly for smartphone operations) */}
-      <MobileBottomNav 
-        activeTab={mobileTab} 
-        onSelectTab={(tab) => setMobileTab(tab)} 
+      <MobileBottomNav
+        activeTab={mobileTab}
+        onSelectTab={(tab) => setMobileTab(tab)}
       />
     </div>
   );
